@@ -64,6 +64,16 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(serve_exe);
 
+    const autopublish_exe = b.addExecutable(.{
+        .name = "autopublish",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/autopublish.zig"),
+            .target = target,
+            .optimize = optimize,
+        }),
+    });
+    b.installArtifact(autopublish_exe);
+
     // Step: `zig build sync -- --source <olympics_dir>`
     const sync_step = b.step("sync", "Import read-only tournament telemetry, sanitize, compile WASM tests, and update README/data/docs/dataset");
     const run_sync = b.addRunArtifact(sync_exe);
@@ -71,6 +81,14 @@ pub fn build(b: *std.Build) void {
     run_sync.addArg(b.graph.zig_exe);
     run_sync.addPassthruArgs();
     sync_step.dependOn(&run_sync.step);
+
+    // Step: `zig build autopublish -- --source <olympics_dir> [--hf-repo <owner/dataset>]`
+    const autopublish_step = b.step("autopublish", "Run read-only sync, leak audit, and conditional GitHub + Hugging Face publish");
+    const run_autopublish = b.addRunArtifact(autopublish_exe);
+    run_autopublish.addArg("--zig-exe");
+    run_autopublish.addArg(b.graph.zig_exe);
+    run_autopublish.addPassthruArgs();
+    autopublish_step.dependOn(&run_autopublish.step);
 
     // Step: `zig build serve -- [--port 8080] [--dir docs]`
     const serve_step = b.step("serve", "Serve the local GitHub Pages Live Arena (docs/) using pure Zig 0.17.0");
@@ -112,6 +130,7 @@ pub fn build(b: *std.Build) void {
         "src/radar.zig",
         "src/serve.zig",
         "src/sync_site.zig",
+        "src/autopublish.zig",
     };
     for (test_sources) |src| {
         const t = b.addTest(.{
