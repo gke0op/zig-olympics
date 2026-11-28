@@ -103,16 +103,174 @@ pub fn sanitizeTarget(raw_target: []const u8, buf: []u8) ?[]const u8 {
     return buf[1..out_len];
 }
 
-fn applyPosixSocketTimeouts(handle: Io.net.Socket.Handle, timeout_ms: u32) void {
-    if (comptime builtin.os.tag != .windows) {
-        const tv: std.posix.timeval = .{
-            .sec = @intCast(timeout_ms / 1000),
-            .usec = @intCast((timeout_ms % 1000) * 1000),
+const TimedPosixReader = if (builtin.os.tag != .windows) struct {
+    io: Io,
+    fd: std.posix.fd_t,
+    timeout_ms: u32,
+    req_deadline_ms: i64,
+    interface: Io.Reader,
+
+    fn init(stream: Io.net.Stream, io: Io, buf: []u8, timeout_ms: u32) @This() {
+        return .{
+            .io = io,
+            .fd = stream.socket.handle,
+            .timeout_ms = timeout_ms,
+            .req_deadline_ms = Io.Clock.awake.now(io).toMilliseconds() + @as(i64, timeout_ms),
+            .interface = .{
+                .vtable = &.{
+                    .stream = streamImpl,
+                    .readVec = readVec,
+                },
+                .buffer = buf,
+                .seek = 0,
+                .end = 0,
+            },
         };
-        std.posix.setsockopt(handle, std.posix.SOL.SOCKET, std.posix.SO.RCVTIMEO, std.mem.asBytes(&tv)) catch {};
-        std.posix.setsockopt(handle, std.posix.SOL.SOCKET, std.posix.SO.SNDTIMEO, std.mem.asBytes(&tv)) catch {};
     }
-}
+
+    fn resetDeadline(self: *@This()) void {
+        self.req_deadline_ms = Io.Clock.awake.now(self.io).toMilliseconds() + @as(i64, self.timeout_ms);
+    }
+
+    fn streamImpl(io_r: *Io.Reader, io_w: *Io.Writer, limit: Io.Limit) Io.Reader.StreamError!usize {
+        const dest = limit.slice(try io_w.writableSliceGreedy(1));
+        var data: [1][]u8 = .{dest};
+        const n = try readVec(io_r, &data);
+        io_w.advance(n);
+        return n;
+    }
+
+    fn readVec(io_r: *Io.Reader, data: [][]u8) Io.Reader.Error!usize {
+        const r: *@This() = @alignCast(@fieldParentPtr("interface", io_r));
+        var iovecs_buf: [8][]u8 = undefined;
+        const dest_n, const data_size = try io_r.writableVector(&iovecs_buf, data);
+        const dest = iovecs_buf[0..dest_n];
+
+        var first: []u8 = &.{};
+        for (dest) |buf| {
+            if (buf.len > 0) {
+                first = buf;
+                break;
+            }
+        }
+        if (first.len == 0) return 0;
+
+        while (true) {
+            const rem = r.req_deadline_ms - Io.Clock.awake.now(r.io).toMilliseconds();
+            if (rem <= 0) return error.ReadFailed;
+
+            var pfd = [1]std.posix.pollfd{.{
+                .fd = r.fd,
+                .events = std.posix.POLL.IN,
+                .revents = 0,
+            }};
+            const wait_ms: i32 = @intCast(@min(rem, @as(i64, std.math.maxInt(i32))));
+            const prc = std.posix.system.poll(&pfd, 1, wait_ms);
+            switch (std.posix.errno(prc)) {
+                .SUCCESS => {
+                    if (prc == 0) return error.ReadFailed; // timed out
+                },
+                .INTR => continue,
+                else => return error.ReadFailed,
+            }
+
+            const nrc = std.posix.system.read(r.fd, first.ptr, first.len);
+            switch (std.posix.errno(nrc)) {
+                .SUCCESS => {
+                    const n: usize = @intCast(nrc);
+                    if (n == 0) return error.EndOfStream;
+                    if (n > data_size) {
+                        r.interface.end += n - data_size;
+                        return data_size;
+                    }
+                    return n;
+                },
+                .INTR => continue,
+                .AGAIN => continue,
+                else => return error.ReadFailed,
+            }
+        }
+    }
+} else void;
+
+const TimedPosixWriter = if (builtin.os.tag != .windows) struct {
+    io: Io,
+    fd: std.posix.fd_t,
+    timeout_ms: u32,
+    interface: Io.Writer,
+
+    fn init(stream: Io.net.Stream, io: Io, buf: []u8, timeout_ms: u32) @This() {
+        return .{
+            .io = io,
+            .fd = stream.socket.handle,
+            .timeout_ms = timeout_ms,
+            .interface = .{
+                .vtable = &.{
+                    .drain = drain,
+                },
+                .buffer = buf,
+            },
+        };
+    }
+
+    fn writeSliceTimed(self: *const @This(), slice: []const u8, deadline_ms: i64) Io.Writer.Error!usize {
+        if (slice.len == 0) return 0;
+        while (true) {
+            const rem = deadline_ms - Io.Clock.awake.now(self.io).toMilliseconds();
+            if (rem <= 0) return error.WriteFailed;
+
+            var pfd = [1]std.posix.pollfd{.{
+                .fd = self.fd,
+                .events = std.posix.POLL.OUT,
+                .revents = 0,
+            }};
+            const wait_ms: i32 = @intCast(@min(rem, @as(i64, std.math.maxInt(i32))));
+            const prc = std.posix.system.poll(&pfd, 1, wait_ms);
+            switch (std.posix.errno(prc)) {
+                .SUCCESS => {
+                    if (prc == 0) return error.WriteFailed;
+                },
+                .INTR => continue,
+                else => return error.WriteFailed,
+            }
+
+            const flags: u32 = if (@hasDecl(std.posix.MSG, "NOSIGNAL")) std.posix.MSG.NOSIGNAL else 0;
+            const nrc = std.posix.system.sendto(self.fd, slice.ptr, slice.len, flags, null, 0);
+            switch (std.posix.errno(nrc)) {
+                .SUCCESS => {
+                    const n: usize = @intCast(nrc);
+                    if (n == 0) return error.WriteFailed;
+                    return n;
+                },
+                .INTR => continue,
+                .AGAIN => continue,
+                else => return error.WriteFailed,
+            }
+        }
+    }
+
+    fn drain(io_w: *Io.Writer, data: []const []const u8, splat: usize) Io.Writer.Error!usize {
+        const w: *@This() = @alignCast(@fieldParentPtr("interface", io_w));
+        const deadline_ms = Io.Clock.awake.now(w.io).toMilliseconds() + @as(i64, w.timeout_ms);
+
+        const buffered = io_w.buffered();
+        if (buffered.len > 0) {
+            const n = try w.writeSliceTimed(buffered, deadline_ms);
+            return io_w.consume(n);
+        }
+        if (data.len == 0) return io_w.consume(0);
+        for (data[0 .. data.len - 1]) |bytes| {
+            if (bytes.len > 0) {
+                const n = try w.writeSliceTimed(bytes, deadline_ms);
+                return io_w.consume(n);
+            }
+        }
+        const pattern = data[data.len - 1];
+        if (splat == 0 or pattern.len == 0) return io_w.consume(0);
+        const n = try w.writeSliceTimed(pattern, deadline_ms);
+        return io_w.consume(n);
+    }
+} else void;
 
 const afdIoControlTimed = if (builtin.os.tag == .windows) struct {
     fn call(
@@ -353,9 +511,8 @@ fn sendServiceUnavailableAndClose(io: Io, stream: Io.net.Stream) void {
         w.interface.writeAll(resp) catch {};
         w.interface.flush() catch {};
     } else {
-        applyPosixSocketTimeouts(stream.socket.handle, 100);
         var wbuf: [256]u8 = undefined;
-        var w = stream.writer(io, &wbuf);
+        var w = TimedPosixWriter.init(stream, io, &wbuf, 100);
         w.interface.writeAll(resp) catch {};
         w.interface.flush() catch {};
     }
@@ -413,10 +570,15 @@ fn handleConnection(ctx: ServerCtx, stream: Io.net.Stream) void {
         }.f;
         serveHttpLoop(ctx, &reader.interface, &writer.interface, reset, &reader);
     } else {
-        applyPosixSocketTimeouts(stream.socket.handle, ctx.timeout_ms);
-        var reader = stream.reader(ctx.io, &rbuf);
-        var writer = stream.writer(ctx.io, &wbuf);
-        serveHttpLoop(ctx, &reader.interface, &writer.interface, null, null);
+        var reader = TimedPosixReader.init(stream, ctx.io, &rbuf, ctx.timeout_ms);
+        var writer = TimedPosixWriter.init(stream, ctx.io, &wbuf, ctx.timeout_ms);
+        const reset = struct {
+            fn f(ptr: *anyopaque) void {
+                const r: *TimedPosixReader = @ptrCast(@alignCast(ptr));
+                r.resetDeadline();
+            }
+        }.f;
+        serveHttpLoop(ctx, &reader.interface, &writer.interface, reset, &reader);
     }
 }
 
