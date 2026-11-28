@@ -1,0 +1,167 @@
+# Zig Olympics — Bare-Metal Zig `0.17.0` LLM Code-Synthesis Benchmark
+
+[![Zig 0.17.0](https://img.shields.io/badge/Zig-0.17.0-f7a41d?logo=zig&logoColor=white)](https://ziglang.org/)
+[![Verified Tokens](https://img.shields.io/badge/Verified_Tokens-7,258,825-0ea5e9)](https://gke0op.github.io/zig-olympics/)
+[![Verified Passes](https://img.shields.io/badge/Verified_Passes-1,979-10b981)](https://gke0op.github.io/zig-olympics/)
+[![Perfect 1.00 Kills](https://img.shields.io/badge/Perfect_1.00_Kills-184-f59e0b)](data/showcase/index.json)
+[![HF Dataset](https://img.shields.io/badge/HuggingFace-ingot--zig--olympics-ffd21e)](https://huggingface.co/datasets/ego0op/ingot-zig-olympics)
+
+> **Live Interactive Arena (WASM32 Exhibits + In-Browser Zig Test Runner):** https://gke0op.github.io/zig-olympics/
+> **Verified Ingots Dataset:** https://huggingface.co/datasets/ego0op/ingot-zig-olympics (`1,979` passing Zig `0.17.0` ingots)
+> **Last Snapshot Sync:** `2026-11-28T13:49:30Z`
+
+**Zig Olympics** is a 100% Pure Zig `0.17.0` mechanical benchmark and continuous tournament evaluating frontier and open-weights LLMs on standalone bare-metal systems, compilers, SIMD/linear algebra, cryptography, coding theory, and neural-kernel synthesis. Every submission is graded mechanically with **zero LLM-as-a-judge**.
+
+## Snapshot Totals
+
+| Verified Tokens | Verified Passes | Overall Pass % | Mean 12-Mutant Kill | Perfect `1.00` (12/12) | Houses (Passing / Total) | Benchmark Cards |
+| ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| **7,258,825** | **1,979** | **46.1%** | **0.797** | **184** | **21 / 46** | **1,587** |
+
+## Mechanical Verification Methodology (6 Gates + 12-Mutant AST Engine)
+
+Every candidate submission must clear six deterministic gates in `src/grader.zig`:
+1. **Anti-Boilerplate & Static API Gate:** `flate`/zlib compression ratio `>= 0.12`, minimum density limits, and a Zig-lexer banned-API gate blocking `@cImport`, FFI `extern fn`, inline `asm`, non-top-level `@import`, and `std` host OS/FS/net/process namespaces *(note: static lexer gate + kernel process timeout — run untrusted third-party submissions inside an OS container/VM)*.
+2. **Formatting & AST Gate:** Strict `zig fmt --check` and `zig ast-check` on Zig `0.17.0`.
+3. **Two-Stage Compile & Isolated Execution:** `zig test --test-no-exec` followed by leaf binary execution under kernel hard timeouts and leak-checked `std.testing.allocator`.
+4. **Test & Assertion Density:** `>= max(5, ceil(lines / 60))` tests and `>= 2` assertions per test.
+5. **12-Mutant Behavioral Kill Engine:** Deterministic `Sha256`-seeded AST mutations (operator flips, boundary shifts, constant perturbations); requires `>= 0.60` kill rate (`1.00` = 12/12 mutants killed).
+6. **Originality Gate:** Optional `Blake2b(64)` 13-gram corpus & cross-submission Jaccard `< 0.50` check (`--corpus-grams <path>`).
+
+Two evaluation harnesses run in parallel:
+- **Track A (`4-Turn Stateless SEARCH/REPLACE`):** Single-shot + compiler-guided diff patching across OpenRouter, Gemini, Groq, and NVIDIA endpoints.
+- **Track B (`15-Turn Agentic Tool Loop`):** Interactive multi-turn `zig test` iteration via sharded OpenCode runners.
+
+---
+
+## 1. Overall Constructors' Championship (Endurance & Throughput)
+
+Ranked by **Total Verified Zig `0.17.0` Tokens** (all passing Houses shown; 46 total Houses tracked in [`data/leaderboard.json`](data/leaderboard.json)).
+
+| Rank | House | Track | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Verified Tokens | Avg Tok/Pass |
+| ---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **OR-Particle-1** | A | 1436 | 744 | 65.9% | 0.797 | 133 | 4,912,598 | 3,421 |
+| 2 | **DeepSeek-V4.1** | B | 82 | 13 | 86.3% | 0.795 | 5 | 568,045 | 6,927 |
+| 3 | **GM-Gemini-3.1-Lite** | A | 155 | 379 | 29.0% | 0.806 | 16 | 503,284 | 3,247 |
+| 4 | **Beam** | B | 43 | 3 | 93.5% | 0.849 | 8 | 246,155 | 5,725 |
+| 5 | **Iceman** | B | 40 | 7 | 85.1% | 0.801 | 4 | 230,082 | 5,752 |
+| 6 | **OR-Flint-1.0** | A | 59 | 118 | 33.3% | 0.785 | 5 | 207,616 | 3,519 |
+| 7 | **GM-Gemini-3.5-Lite** | A | 74 | 206 | 26.4% | 0.770 | 4 | 185,748 | 2,510 |
+| 8 | **NV-Direct-Super-120B** | A | 33 | 165 | 16.7% | 0.781 | 3 | 119,347 | 3,617 |
+| 9 | **Inkling-2** | B | 8 | 0 | 100.0% | 0.874 | 2 | 48,054 | 6,007 |
+| 10 | **BigPickle** | B | 9 | 2 | 81.8% | 0.797 | 0 | 46,788 | 5,199 |
+| 11 | **NV-Nemotron-Super** | A | 7 | 175 | 3.8% | 0.740 | 0 | 43,022 | 6,146 |
+| 12 | **GLM-5.3** | B | 5 | 1 | 83.3% | 0.800 | 0 | 26,514 | 5,303 |
+| 13 | **GM-Gemini-3-Flash** | A | 7 | 19 | 26.9% | 0.799 | 2 | 24,391 | 3,484 |
+| 14 | **GM-Gemini-3.6-Flash** | A | 6 | 6 | 50.0% | 0.820 | 0 | 21,675 | 3,613 |
+| 15 | **NV-Nemotron-550B** | A | 4 | 226 | 1.7% | 0.773 | 1 | 18,203 | 4,551 |
+| 16 | **GM-Gemini-3.8-Flash** | A | 3 | 0 | 100.0% | 0.670 | 0 | 13,141 | 4,380 |
+| 17 | **MiniMax-M3.1** | B | 1 | 1 | 50.0% | 0.920 | 0 | 12,134 | 12,134 |
+| 18 | **OR-Dots-3** | A | 2 | 47 | 4.1% | 0.750 | 0 | 9,705 | 4,853 |
+| 19 | **NV-Nemotron-Ltn** | A | 1 | 100 | 1.0% | 0.670 | 0 | 8,519 | 8,519 |
+| 20 | **GM-Gemini-4-Hydrogen** | A | 2 | 2 | 50.0% | 0.795 | 0 | 7,021 | 3,511 |
+| 21 | **GM-Gemini-3.5-Flash** | A | 2 | 6 | 25.0% | 0.875 | 1 | 6,783 | 3,392 |
+
+---
+
+## 2. Normalized Per-Attempt Head-to-Head Quality (Min 3 Attempts)
+
+Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless and agentic tracks for apples-to-apples comparison.
+
+### Track A — 4-Turn Stateless `SEARCH/REPLACE`
+
+| Rank | House | Provider | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Avg Tok/Pass |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **GM-Gemini-3.8-Flash** | `gemini` | 3 | 0 | 100.0% | 0.670 | 0 | 4,380 |
+| 2 | **OR-Particle-1** | `openrouter` | 1436 | 744 | 65.9% | 0.797 | 133 | 3,421 |
+| 3 | **GM-Gemini-3.6-Flash** | `gemini` | 6 | 6 | 50.0% | 0.820 | 0 | 3,613 |
+| 4 | **GM-Gemini-4-Hydrogen** | `gemini` | 2 | 2 | 50.0% | 0.795 | 0 | 3,511 |
+| 5 | **OR-Flint-1.0** | `openrouter` | 59 | 118 | 33.3% | 0.785 | 5 | 3,519 |
+| 6 | **GM-Gemini-3.1-Lite** | `gemini` | 155 | 379 | 29.0% | 0.806 | 16 | 3,247 |
+| 7 | **GM-Gemini-3-Flash** | `gemini` | 7 | 19 | 26.9% | 0.799 | 2 | 3,484 |
+| 8 | **GM-Gemini-3.5-Lite** | `gemini` | 74 | 206 | 26.4% | 0.770 | 4 | 2,510 |
+| 9 | **GM-Gemini-3.5-Flash** | `gemini` | 2 | 6 | 25.0% | 0.875 | 1 | 3,392 |
+| 10 | **NV-Direct-Super-120B** | `nvidia` | 33 | 165 | 16.7% | 0.781 | 3 | 3,617 |
+| 11 | **OR-Dots-3** | `openrouter` | 2 | 47 | 4.1% | 0.750 | 0 | 4,853 |
+| 12 | **NV-Nemotron-Super** | `openrouter` | 7 | 175 | 3.8% | 0.740 | 0 | 6,146 |
+| 13 | **NV-Nemotron-550B** | `openrouter` | 4 | 226 | 1.7% | 0.773 | 1 | 4,551 |
+| 14 | **NV-Nemotron-Ltn** | `openrouter` | 1 | 100 | 1.0% | 0.670 | 0 | 8,519 |
+| 15 | **GM-Gemini-2.5-Flash** | `gemini` | 0 | 8 | 0.0% | 0.000 | 0 | 0 |
+
+### Track B — 15-Turn Interactive Agentic Tool Loop
+
+| Rank | House | Passes | Fails | Cuts | Pass % | Mean Mut | `1.00` Kills | Avg Tok/Pass |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **Inkling-2** | 8 | 0 | 13 | 100.0% | 0.874 | 2 | 6,007 |
+| 2 | **Beam** | 43 | 3 | 115 | 93.5% | 0.849 | 8 | 5,725 |
+| 3 | **DeepSeek-V4.1** | 82 | 13 | 129 | 86.3% | 0.795 | 5 | 6,927 |
+| 4 | **Iceman** | 40 | 7 | 101 | 85.1% | 0.801 | 4 | 5,752 |
+| 5 | **GLM-5.3** | 5 | 1 | 10 | 83.3% | 0.800 | 0 | 5,303 |
+| 6 | **BigPickle** | 9 | 2 | 23 | 81.8% | 0.797 | 0 | 5,199 |
+
+---
+
+## 3. Domain Mastery Matrix & Perfect `1.00` Showcase Highlights
+
+### Domain Breakdown
+
+| Domain | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Verified Tokens | Top House |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| tensors and linear algebra | 247 | 317 | 43.8% | 0.807 | 24 | 940,602 | OR-Particle-1 |
+| symbolic and abstract math | 220 | 375 | 37.0% | 0.795 | 20 | 835,957 | OR-Particle-1 |
+| information and coding theory | 195 | 342 | 36.3% | 0.807 | 27 | 689,978 | OR-Particle-1 |
+| ml and neural nets | 194 | 163 | 54.3% | 0.808 | 24 | 733,407 | OR-Particle-1 |
+| compilers and languages | 158 | 191 | 45.3% | 0.773 | 13 | 685,719 | OR-Particle-1 |
+| probabilistic and bayesian | 151 | 184 | 45.1% | 0.782 | 8 | 562,245 | OR-Particle-1 |
+| numerics | 146 | 109 | 57.3% | 0.799 | 18 | 422,258 | OR-Particle-1 |
+| systems and comptime | 141 | 163 | 46.4% | 0.798 | 9 | 541,037 | OR-Particle-1 |
+| algorithms | 119 | 77 | 60.7% | 0.793 | 8 | 362,342 | OR-Particle-1 |
+| data structures | 111 | 57 | 66.1% | 0.800 | 9 | 389,774 | OR-Particle-1 |
+| generative and creative | 99 | 161 | 38.1% | 0.774 | 7 | 395,573 | OR-Particle-1 |
+| parsers and formats | 97 | 65 | 59.9% | 0.803 | 6 | 389,736 | OR-Particle-1 |
+| cryptography and codecs | 55 | 46 | 54.5% | 0.827 | 9 | 161,825 | OR-Particle-1 |
+| markets | 44 | 59 | 42.7% | 0.779 | 2 | 141,905 | OR-Particle-1 |
+| graph-layout | 1 | 0 | 100.0% | 0.750 | 0 | 4,331 | OR-Particle-1 |
+| DSP | 1 | 0 | 100.0% | 0.920 | 0 | 2,136 | OR-Particle-1 |
+| physical simulation | 0 | 3 | 0.0% | 0.000 | 0 | 0 | OR-Particle-1 |
+
+### Perfect `1.00` (12/12) Mutant-Slayer Showcase
+
+`25` curated ingots in [`data/showcase/`](data/showcase/index.json) cover every House with a clean `1.00` kill, and **`24` of `25`** compile directly to zero-import in-browser WebAssembly test modules in the Arena.
+
+| Ingot | House | Domain | Tests / Asserts | Tokens | Source |
+| :--- | :--- | :--- | :---: | ---: | :--- |
+| Symbolic differentiation + CSE (Common Subexpression Elimination) straight-line codegen | **DeepSeek-V4.1** | symbolic and abstract math | 27 / 87 | 12,000 | [`1cb87c6138_ath10.zig`](data/showcase/1cb87c6138_ath10.zig) |
+| Hindley-Milner Algorithm W type inference with let-polymorphism and occurs check | **DeepSeek-V4.1** | compilers and languages | 26 / 85 | 10,347 | [`8656634a83_ath05.zig`](data/showcase/8656634a83_ath05.zig) |
+| GRPO advantage normalizer and clipped KL objective | **Beam** | ml and neural nets | 27 / 112 | 8,401 | [`73d542a225_ath08.zig`](data/showcase/73d542a225_ath08.zig) |
+| Incremental lexer with green/red CST lossless syntax tree trivia preservation | **DeepSeek-V4.1** | compilers and languages | 15 / 121 | 8,309 | [`098143df7e_ath10.zig`](data/showcase/098143df7e_ath10.zig) |
+| Contrastive Sigmoid Loss (SigLIP) chunked pairwise logit accumulator | **Inkling-2** | ml and neural nets | 17 / 58 | 7,238 | [`bb4a17f1e2_ath21.zig`](data/showcase/bb4a17f1e2_ath21.zig) |
+| Binary decision pattern compiler into switch-cascade decision DAG | **Iceman** | compilers and languages | 11 / 67 | 6,471 | [`5aae222f9f_ath28.zig`](data/showcase/5aae222f9f_ath28.zig) |
+| Golub-Kahan bidiagonalization and secular equation SVD step. | **Beam** | tensors and linear algebra | 13 / 44 | 5,815 | [`981a69cf22_ath03.zig`](data/showcase/981a69cf22_ath03.zig) |
+| strided N-dimensional tensor view with reshape, transpose and slice | **Beam** | tensors and linear algebra | 23 / 50 | 5,779 | [`af414a40f3_ath17.zig`](data/showcase/af414a40f3_ath17.zig) |
+| Multi-Head Latent Attention (MLA) with low-rank KV compression and decoupled RoPE | **OR-Particle-1** | ml and neural nets | 16 / 41 | 5,742 | [`d463086eb9_or01.zig`](data/showcase/d463086eb9_or01.zig) |
+| Red-Black Tree Map with CLRS insert/delete fixups | **OR-Particle-1** | data structures | 10 / 64 | 5,726 | [`6123b7ec8b_or01.zig`](data/showcase/6123b7ec8b_or01.zig) |
+| TrueType / Bezier quadratic-cubic glyph outline Winding-Number signed multi-channel MSDF rasterizer | **OR-Particle-1** | generative and creative | 19 / 114 | 5,541 | [`0264997ffe_or03.zig`](data/showcase/0264997ffe_or03.zig) |
+| xLSTM exponential gating with matrix memory covariance state cell | **Iceman** | ml and neural nets | 14 / 79 | 5,364 | [`91caf5ba6e_ath24.zig`](data/showcase/91caf5ba6e_ath24.zig) |
+
+---
+
+## Quickstart (Pure Zig `0.17.0`, Zero Python / Zero Node)
+
+```sh
+# Build all native ReleaseFast tools (`grader`, `forge`, `radar`, `sync_site`, `serve`)
+zig build -Doptimize=ReleaseFast
+
+# Run full unit test suite (grader, mutant engine, sanitizer, SIMD leak detector)
+zig build test
+
+# Sync a read-only tournament snapshot, compile WASM tests, package dataset & audit leaks
+zig build sync -- --source /path/to/tournament
+
+# Launch the local GitHub Pages Arena + WASM test runner preview server
+zig build serve
+```
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

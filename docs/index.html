@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Zig Olympics — Live bare-metal Zig 0.17.0 LLM benchmark arena, 6 mechanical gates, 12-mutant AST engine, interactive WASM32 exhibits, and Perfect 1.00 Vault.">
+  <title>ZIG OLYMPICS // Live Bare-Metal Telemetry &amp; WASM Arena</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307090e'/%3E%3Cpath d='M12 16h40l-6 10H29l23 22H12l6-10h17L12 16z' fill='%23f59e0b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='none' stroke='%2322d3ee' stroke-opacity='0.45' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Top Telemetry Header -->
+  <header class="arena-header" id="top">
+    <div class="container">
+      <div class="header-rail">
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <polygon points="4,2 32,2 34,4 34,32 32,34 4,34 2,32 2,4" fill="#0c1018" stroke="#f59e0b" stroke-width="1.5"/>
+              <path d="M8 10h20l-3.5 5.5H16.5L28 26H8l3.5-5.5h8L8 10z" fill="#f59e0b"/>
+              <circle cx="29" cy="7" r="2" fill="#22d3ee"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <h1 class="brand-title">ZIG OLYMPICS</h1>
+              <span class="badge badge-amber mono" id="header-zig-version">Pure Zig 0.17.0</span>
+            </div>
+            <p class="brand-specs mono">
+              <span>100% Pure Zig</span>
+              <span class="sep">&middot;</span>
+              <span>6 Mechanical Gates</span>
+              <span class="sep">&middot;</span>
+              <span>12-Mutant AST Engine</span>
+              <span class="sep">&middot;</span>
+              <span>WASM32-Freestanding</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="header-status mono">
+          <div class="live-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>CALIBRATION HALL LIVE</span>
+          </div>
+          <div class="snapshot-meta">
+            <span>SNAPSHOT <strong id="header-timestamp">--</strong></span>
+            <span class="sep">|</span>
+            <span>ELAPSED <strong id="header-elapsed">--</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Hero KPI Cards -->
+      <div class="kpi-grid" aria-label="Arena Headline Telemetry">
+        <article class="kpi-card kpi-amber">
+          <div class="kpi-label">Verified Zig 0.17.0 Tokens</div>
+          <div class="kpi-value mono num" id="kpi-tokens">--</div>
+          <div class="kpi-sub mono" id="kpi-tokens-sub">Compiled &amp; gate-verified corpus</div>
+        </article>
+        <article class="kpi-card kpi-cyan">
+          <div class="kpi-label">Verified Passes</div>
+          <div class="kpi-value mono num" id="kpi-passes">--</div>
+          <div class="kpi-sub mono" id="kpi-passes-sub">Pass rate &middot; Fails &middot; Cuts</div>
+        </article>
+        <article class="kpi-card kpi-emerald">
+          <div class="kpi-label">Perfect 1.00 (12/12) Kills</div>
+          <div class="kpi-value mono num" id="kpi-perfect">--</div>
+          <div class="kpi-sub mono" id="kpi-perfect-sub">Zero surviving AST mutants</div>
+        </article>
+        <article class="kpi-card kpi-amber">
+          <div class="kpi-label">Mean Mutation Score</div>
+          <div class="kpi-value mono num" id="kpi-mutation">--</div>
+          <div class="kpi-sub mono" id="kpi-mutation-sub">12-mutant AST survival audit</div>
+        </article>
+        <article class="kpi-card kpi-slate">
+          <div class="kpi-label">Active Houses / Cards</div>
+          <div class="kpi-value mono num" id="kpi-houses">--</div>
+          <div class="kpi-sub mono" id="kpi-houses-sub">Passing houses &middot; Benchmark topics</div>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="arena-nav" aria-label="Arena Sections">
+    <div class="container nav-inner">
+      <div class="nav-tabs" id="nav-tabs" role="tablist">
+        <a class="nav-tab active" href="#sec-stage" data-section="sec-stage">
+          <span class="nav-idx mono">01</span> Live WASM Stage
+        </a>
+        <a class="nav-tab" href="#sec-leaderboards" data-section="sec-leaderboards">
+          <span class="nav-idx mono">02</span> Leaderboards
+        </a>
+        <a class="nav-tab" href="#sec-telemetry" data-section="sec-telemetry">
+          <span class="nav-idx mono">03</span> 16-Day Telemetry
+        </a>
+        <a class="nav-tab" href="#sec-heatmap" data-section="sec-heatmap">
+          <span class="nav-idx mono">04</span> Domain Heatmap
+        </a>
+        <a class="nav-tab" href="#sec-vault" data-section="sec-vault">
+          <span class="nav-idx mono">05</span> Perfect 1.00 Vault
+        </a>
+        <a class="nav-tab" href="#sec-broadcast" data-section="sec-broadcast">
+          <span class="nav-idx mono">06</span> Broadcast Booth
+        </a>
+        <a class="nav-tab" href="#sec-dataset" data-section="sec-dataset">
+          <span class="nav-idx mono">07</span> Dataset
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="arena-main container">
+    <!-- ================================================================ -->
+    <!-- SECTION 1: LIVE WASM EXHIBITS STAGE                              -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-stage" aria-labelledby="title-stage">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">01 // TIER 2 ARGUS-COMPATIBLE WASM32 EXHIBITS</div>
+          <h2 class="section-title" id="title-stage">Live WASM Stage</h2>
+        </div>
+        <div class="section-meta mono">
+          <span class="badge badge-cyan">CPU RGBA8888 FRAMEBUFFER</span>
+          <span class="badge badge-muted">UNMODIFIED VERIFIED INGOTS</span>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <!-- Main Interactive WASM Console -->
+        <div class="panel stage-console">
+          <div class="stage-console-head">
+            <div class="stage-active-info">
+              <div class="stage-title-row">
+                <h3 class="stage-exhibit-title" id="stage-title">Initializing WASM Arena&hellip;</h3>
+                <span class="badge badge-emerald mono" id="stage-mutation">--</span>
+              </div>
+              <p class="stage-exhibit-sub" id="stage-subtitle">Select an exhibit to execute live compiled Zig 0.17.0 WebAssembly in your browser.</p>
+            </div>
+            <div class="stage-badges mono" id="stage-meta-badges">
+              <span class="badge badge-amber" id="stage-house">--</span>
+              <span class="badge badge-muted" id="stage-model">--</span>
+              <span class="badge badge-muted" id="stage-tokens">--</span>
+            </div>
+          </div>
+
+          <div class="canvas-bezel" id="stage-bezel">
+            <div class="canvas-hud canvas-hud-tl mono">
+              <span class="hud-pill hud-status" id="hud-status">
+                <span class="hud-dot" id="hud-dot"></span>
+                <span id="hud-status-text">IDLE</span>
+              </span>
+              <span class="hud-pill hud-perf" id="hud-perf">-- ms &middot; -- FPS</span>
+            </div>
+            <div class="canvas-hud canvas-hud-tr mono">
+              <span class="hud-pill" id="hud-wasm-size">-- KB</span>
+              <span class="hud-pill" id="hud-sha">sha256:--</span>
+            </div>
+
+            <canvas id="exhibit-canvas" width="480" height="320" aria-label="Live Zig WebAssembly Exhibit Canvas"></canvas>
+
+            <div class="canvas-overlay" id="stage-overlay" hidden>
+              <div class="overlay-box mono" id="stage-overlay-text">Loading WASM module&hellip;</div>
+            </div>
+          </div>
+
+          <div class="stage-hint-bar mono">
+            <span class="hint-tag">POINTER</span>
+            <span id="stage-hint">Move or drag across the framebuffer to interact in real time.</span>
+            <span class="seed-readout" id="stage-seed">SEED 0x00000000</span>
+          </div>
+
+          <div class="stage-controls">
+            <div class="sliders-row">
+              <div class="slider-group" id="param-group-0">
+                <div class="slider-head">
+                  <label for="stage-param-0" id="param-label-0">Parameter 0</label>
+                  <span class="slider-val mono num" id="param-val-0">0.50</span>
+                </div>
+                <input type="range" id="stage-param-0" min="0" max="1" step="0.01" value="0.50">
+              </div>
+              <div class="slider-group" id="param-group-1">
+                <div class="slider-head">
+                  <label for="stage-param-1" id="param-label-1">Parameter 1</label>
+                  <span class="slider-val mono num" id="param-val-1">0.50</span>
+                </div>
+                <input type="range" id="stage-param-1" min="0" max="1" step="0.01" value="0.50">
+              </div>
+            </div>
+
+            <div class="stage-actions">
+              <div class="btn-group">
+                <button type="button" class="btn btn-amber" id="btn-stage-toggle" disabled>
+                  <span class="btn-icon" id="btn-stage-toggle-icon">&#10074;&#10074;</span>
+                  <span id="btn-stage-toggle-label">Pause</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-stage-reseed" disabled>
+                  <span class="btn-icon">&#8635;</span> Reset Seed
+                </button>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-cyan-outline" id="btn-inspect-ingot" disabled>
+                  Inspect Unmodified Zig Source
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-inspect-wrapper" disabled>
+                  Inspect Argus Wrapper
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exhibit Selector Rail -->
+        <aside class="panel stage-rail" aria-label="WASM Exhibit Selector">
+          <div class="rail-head">
+            <span class="rail-title mono">COMPILED EXHIBITS</span>
+            <span class="badge badge-amber mono" id="exhibit-count">0</span>
+          </div>
+          <div class="exhibit-list" id="exhibit-list" role="listbox" aria-label="Available Exhibits">
+            <div class="empty-state mono">Loading exhibits manifest&hellip;</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: LEADERBOARDS (3 ORTHOGONAL VIEWS)                     -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-leaderboards" aria-labelledby="title-leaderboards">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">02 // ORTHOGONAL BENCHMARK STANDINGS</div>
+          <h2 class="section-title" id="title-leaderboards">Championship Leaderboards</h2>
+        </div>
+        <div class="subtab-bar" role="tablist" aria-label="Leaderboard Views">
+          <button type="button" class="subtab active" data-lb-tab="constructors" role="tab" aria-selected="true">
+            Overall Constructors
+          </button>
+          <button type="button" class="subtab" data-lb-tab="h2h" role="tab" aria-selected="false">
+            Track A vs. Track B
+          </button>
+          <button type="button" class="subtab" data-lb-tab="gladiators" role="tab" aria-selected="false">
+            Individual Gladiators
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-view 1: Overall Constructors -->
+      <div class="panel lb-panel" id="lb-view-constructors">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" class="input-field" id="lb-search" placeholder="Filter house, model, or provider&hellip;" aria-label="Filter constructors">
+            <div class="pill-group" id="lb-track-filter" role="group" aria-label="Filter by track">
+              <button type="button" class="pill active" data-track="ALL">All Tracks</button>
+              <button type="button" class="pill pill-amber" data-track="A">Track A</button>
+              <button type="button" class="pill pill-cyan" data-track="B">Track B</button>
+            </div>
+          </div>
+          <div class="toolbar-right mono text-muted">
+            <span id="lb-constructors-count">0 houses</span> &middot; Click any column to sort
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="tbl-constructors">
+            <thead>
+              <tr>
+                <th class="sortable num" data-sort="rank">#</th>
+                <th class="sortable" data-sort="house">House / Model</th>
+                <th class="sortable" data-sort="track">Track</th>
+                <th class="sortable num" data-sort="passes">Passes</th>
+                <th class="sortable num" data-sort="fails">Fails</th>
+                <th class="sortable num" data-sort="cuts">Cuts</th>
+                <th class="sortable num" data-sort="pass_rate">Pass %</th>
+                <th class="sortable num" data-sort="cut_rate">Cut %</th>
+                <th class="sortable num" data-sort="mean_mutation">Mean Mutation</th>
+                <th class="sortable num" data-sort="perfect_100">1.00 Kills</th>
+                <th class="sortable num" data-sort="verified_tokens">Verified Tok</th>
+                <th class="sortable num" data-sort="avg_tok_per_pass">Tok/Pass</th>
+                <th class="sortable num" data-sort="avg_tests">Avg Tests</th>
+                <th class="sortable num" data-sort="avg_secs">Avg Secs</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-constructors">
+              <tr><td colspan="14" class="empty-cell mono">Loading constructor standings&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-view 2: Track A vs Track B Head-to-Head -->
+      <div class="lb-panel" id="lb-view-h2h" hidden>
+        <div class="h2h-banner panel">
+          <div class="h2h-legend">
+            <div class="h2h-track-desc">
+              <span class="badge badge-amber mono">TRACK A</span>
+              <span><strong>4-Turn Stateless SEARCH/REPLACE</strong> &mdash; Pure patch discipline with zero shell exploration.</span>
+            </div>
+            <div class="h2h-track-desc">
+              <span class="badge badge-cyan mono">TRACK B</span>
+              <span><strong>15-Turn Interactive Agent Loop</strong> &mdash; Iterative compile-debug-mutate autonomy.</span>
+            </div>
+          </div>
+          <div class="mono text-muted" id="h2h-min-attempts">Min attempts qualification: --</div>
+        </div>
+
+        <div class="h2h-grid">
+          <div class="panel h2h-col h2h-col-a">
+            <div class="panel-head">
+              <div>
+                <span class="badge badge-amber mono">TRACK A</span>
+                <h3 class="panel-title">4-Turn Stateless Patch</h3>
+              </div>
+              <span class="mono text-muted" id="h2h-a-count">0 qualified</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compact" id="tbl-h2h-a">
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th>House / Model</th>
+                    <th class="num">Passes</th>
+                    <th class="num">Comp. Pass %</th>
+                    <th class="num">Cut %</th>
+                    <th class="num">Mutation</th>
+                    <th class="num">Tok/Pass</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-h2h-a">
+                  <tr><td colspan="7" class="empty-cell mono">Loading Track A&hellip;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel h2h-col h2h-col-b">
+            <div class="panel-head">
+              <div>
+                <span class="badge badge-cyan mono">TRACK B</span>
+                <h3 class="panel-title">15-Turn Agent Loop</h3>
+              </div>
+              <span class="mono text-muted" id="h2h-b-count">0 qualified</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compact" id="tbl-h2h-b">
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th>House / Model</th>
+                    <th class="num">Passes</th>
+                    <th class="num">Comp. Pass %</th>
+                    <th class="num">Cut %</th>
+                    <th class="num">Mutation</th>
+                    <th class="num">Tok/Pass</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-h2h-b">
+                  <tr><td colspan="7" class="empty-cell mono">Loading Track B&hellip;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 3: Individual Gladiators -->
+      <div class="panel lb-panel" id="lb-view-gladiators" hidden>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" class="input-field" id="glad-search" placeholder="Search gladiator name, ID, or house&hellip;" aria-label="Search gladiators">
+            <select class="select-field" id="glad-house-filter" aria-label="Filter gladiators by house">
+              <option value="">All Houses</option>
+            </select>
+          </div>
+          <div class="toolbar-right mono text-muted" id="glad-count">0 gladiators</div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="tbl-gladiators">
+            <thead>
+              <tr>
+                <th class="sortable num" data-glad-sort="rank">#</th>
+                <th class="sortable" data-glad-sort="name">Gladiator</th>
+                <th class="sortable" data-glad-sort="house">House</th>
+                <th class="sortable num" data-glad-sort="passes">Passes</th>
+                <th class="sortable num" data-glad-sort="fails">Fails</th>
+                <th class="sortable num" data-glad-sort="cuts">Cuts</th>
+                <th class="sortable num" data-glad-sort="pass_rate">Pass %</th>
+                <th class="sortable num" data-glad-sort="verified_tokens">Verified Tokens</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-gladiators">
+              <tr><td colspan="8" class="empty-cell mono">Loading gladiator standings&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: 16-DAY HISTORICAL TELEMETRY                           -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-telemetry" aria-labelledby="title-telemetry">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">03 // ZERO-LIBRARY INLINE SVG TELEMETRY</div>
+          <h2 class="section-title" id="title-telemetry">16-Day Historical Telemetry</h2>
+        </div>
+        <div class="telemetry-summary mono" id="telemetry-summary"></div>
+      </div>
+
+      <div class="charts-grid">
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Cumulative Verified Zig 0.17.0 Tokens</h3>
+              <p class="panel-sub">Monotonic verified ingot growth across arena days</p>
+            </div>
+            <div class="chart-legend mono">
+              <span class="legend-item"><i class="swatch swatch-amber"></i>Cum. Tokens</span>
+            </div>
+          </div>
+          <div class="svg-chart-host" id="chart-cum-tokens">
+            <div class="empty-state mono">Loading daily history&hellip;</div>
+          </div>
+        </article>
+
+        <article class="panel chart-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Daily Passes &amp; Pass Rate Trend</h3>
+              <p class="panel-sub">Stacked Track A vs. Track B passes with daily Pass % overlay</p>
+            </div>
+            <div class="chart-legend mono">
+              <span class="legend-item"><i class="swatch swatch-amber"></i>Track A</span>
+              <span class="legend-item"><i class="swatch swatch-cyan"></i>Track B</span>
+              <span class="legend-item"><i class="swatch swatch-emerald-line"></i>Pass %</span>
+            </div>
+          </div>
+          <div class="svg-chart-host" id="chart-daily-passes">
+            <div class="empty-state mono">Loading daily history&hellip;</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 4: DOMAIN MASTERY HEATMAP                                -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-heatmap" aria-labelledby="title-heatmap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">04 // TOP HOUSES &times; 15 SYSTEMS DOMAINS</div>
+          <h2 class="section-title" id="title-heatmap">Domain Mastery Heatmap</h2>
+        </div>
+        <div class="pill-group" id="heatmap-metric-toggle" role="group" aria-label="Heatmap Metric">
+          <button type="button" class="pill active" data-hm-metric="pass_rate">Pass %</button>
+          <button type="button" class="pill" data-hm-metric="passes">Pass Count</button>
+          <button type="button" class="pill" data-hm-metric="mean_mutation">Mutation</button>
+        </div>
+      </div>
+
+      <div class="panel heatmap-panel">
+        <div class="heatmap-legend-bar mono">
+          <span class="text-muted">CELL INTENSITY</span>
+          <div class="heat-scale">
+            <span>0%</span>
+            <div class="heat-gradient"></div>
+            <span>100%</span>
+          </div>
+          <span class="text-muted" id="heatmap-meta">Hover any cell for exact domain telemetry</span>
+        </div>
+        <div class="heatmap-wrap" id="heatmap-container">
+          <div class="empty-state mono">Loading domain matrix&hellip;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 5: PERFECT 1.00 (12/12) SHOWCASE VAULT                   -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-vault" aria-labelledby="title-vault">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">05 // ZERO-SURVIVOR MUTATION VAULT &amp; TIER 1 WASM RUNNER</div>
+          <h2 class="section-title" id="title-vault">Perfect 1.00 (12/12) Showcase Vault</h2>
+        </div>
+        <div class="vault-batch-bar">
+          <button type="button" class="btn btn-cyan" id="btn-run-all-wasm" disabled>
+            <span class="btn-icon">&#9654;</span> Run All WASM Benchmarks
+          </button>
+        </div>
+      </div>
+
+      <!-- Batch WASM Benchmark Readout -->
+      <div class="panel batch-banner" id="batch-banner" hidden>
+        <div class="batch-head mono">
+          <div class="batch-status-wrap">
+            <span class="pulse-dot pulse-cyan" id="batch-dot"></span>
+            <strong id="batch-headline">Executing browser WASM test suites&hellip;</strong>
+          </div>
+          <div class="batch-stats" id="batch-stats">0/0 suites</div>
+        </div>
+        <div class="batch-progress-track">
+          <div class="batch-progress-fill" id="batch-progress-fill"></div>
+        </div>
+        <div class="batch-log mono" id="batch-log"></div>
+      </div>
+
+      <!-- Vault Filter Toolbar -->
+      <div class="panel vault-toolbar">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" class="input-field" id="vault-search" placeholder="Search title, task, athlete, or ID&hellip;" aria-label="Search showcase vault">
+            <select class="select-field" id="vault-house-filter" aria-label="Filter vault by house">
+              <option value="">All Houses</option>
+            </select>
+            <select class="select-field" id="vault-domain-filter" aria-label="Filter vault by domain">
+              <option value="">All Domains</option>
+            </select>
+            <label class="toggle-check mono">
+              <input type="checkbox" id="vault-wasm-only">
+              <span>WASM Runnable Only</span>
+            </label>
+          </div>
+          <div class="toolbar-right mono text-muted" id="vault-count">0 ingots</div>
+        </div>
+      </div>
+
+      <!-- Active Vault Ingot Split Inspector (Expanded when card clicked or #showcase:<id>) -->
+      <article class="panel vault-inspector" id="vault-inspector" hidden aria-live="polite">
+        <div class="inspector-head">
+          <div class="inspector-title-block">
+            <div class="inspector-kicker mono" id="insp-kicker">INGOT INSPECTION</div>
+            <h3 class="inspector-title" id="insp-title">--</h3>
+            <div class="inspector-badges mono" id="insp-badges"></div>
+          </div>
+          <div class="inspector-nav-btns">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-insp-permalink" title="Copy direct #showcase link">Copy Link</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-insp-prev" aria-label="Previous ingot">&larr; Prev</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-insp-next" aria-label="Next ingot">Next &rarr;</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-insp-close" aria-label="Close inspector">&times; Close</button>
+          </div>
+        </div>
+
+        <div class="inspector-metrics mono" id="insp-metrics"></div>
+
+        <div class="inspector-split">
+          <!-- Left: Zig 0.17.0 Syntax-Highlighted Source -->
+          <div class="code-pane">
+            <div class="pane-head mono">
+              <span class="pane-title" id="insp-filename">source.zig</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-insp-copy">Copy Zig Source</button>
+            </div>
+            <div class="code-scroll" id="insp-code">
+              <div class="empty-state mono">Loading Zig source&hellip;</div>
+            </div>
+          </div>
+
+          <!-- Right: Live Browser WASM Test Terminal -->
+          <div class="wasm-pane">
+            <div class="pane-head mono">
+              <span class="pane-title">BROWSER WASM32 TEST BENCH</span>
+              <span class="badge badge-muted" id="insp-wasm-badge">READY</span>
+            </div>
+            <div class="wasm-action-box">
+              <button type="button" class="btn btn-emerald btn-block" id="btn-run-single-wasm">
+                <span class="btn-icon">&#9654;</span> Run Zig 0.17.0 Tests in Browser (WASM)
+              </button>
+              <p class="wasm-note mono" id="insp-wasm-note">
+                Executes the real compiled Zig 0.17.0 <code>wasm32-freestanding</code> test suite directly inside your browser VM.
+              </p>
+            </div>
+            <div class="wasm-summary-grid mono" id="insp-wasm-summary" hidden></div>
+            <div class="obsidian-terminal mono" id="insp-terminal">
+              <div class="term-placeholder">Awaiting execution. Press &ldquo;Run Zig 0.17.0 Tests in Browser (WASM)&rdquo; to verify assertions live.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vault Cards Grid -->
+      <div class="vault-grid" id="vault-grid">
+        <div class="empty-state mono">Loading Perfect 1.00 Vault&hellip;</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 6: BROADCAST BOOTH                                       -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-broadcast" aria-labelledby="title-broadcast">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">06 // LIVE ARENA COMMENTARY &amp; SILICON AUTOPSIES</div>
+          <h2 class="section-title" id="title-broadcast">Broadcast Booth</h2>
+        </div>
+        <div class="booth-hosts mono">
+          <span class="host-pill host-maximus"><strong>MAXIMUS</strong> &lsquo;Comptime&rsquo; Splat</span>
+          <span class="host-pill host-vespera"><strong>DR. VESPERA</strong> &lsquo;SIMD&rsquo; Vance</span>
+        </div>
+      </div>
+
+      <div class="broadcast-grid">
+        <aside class="panel broadcast-rail">
+          <div class="rail-head">
+            <span class="rail-title mono">EPISODE LOG</span>
+            <span class="badge badge-muted mono" id="broadcast-count">0</span>
+          </div>
+          <div class="rail-search">
+            <input type="search" class="input-field input-sm" id="broadcast-search" placeholder="Search episodes &amp; autopsies&hellip;" aria-label="Search commentary episodes">
+          </div>
+          <div class="episode-list" id="episode-list">
+            <div class="empty-state mono">Loading broadcast archives&hellip;</div>
+          </div>
+        </aside>
+
+        <article class="panel broadcast-reader" id="broadcast-reader">
+          <div class="empty-state mono">Select an episode to read arena commentary.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 7: PERPETUAL CORPUS DATASET                              -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-dataset" aria-labelledby="title-dataset">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">07 // OPEN VERIFIED TRAINING &amp; EVALUATION CORPUS</div>
+          <h2 class="section-title" id="title-dataset">Perpetual Corpus Dataset</h2>
+        </div>
+        <span class="badge badge-amber mono" id="ds-repo-badge">ego0op/ingot-zig-olympics</span>
+      </div>
+
+      <div class="panel dataset-card">
+        <div class="dataset-top">
+          <div class="dataset-intro">
+            <h3 class="dataset-name mono" id="ds-name">ingot-zig-olympics</h3>
+            <p class="dataset-desc">
+              Every passing Zig 0.17.0 ingot and every full gate-audit verdict from the Zig Olympics arena&mdash;verified through
+              6 mechanical compilation/test/anti-gaming gates and scored by our 12-mutant AST mutation engine.
+            </p>
+            <div class="dataset-kpis mono">
+              <div class="ds-stat">
+                <span class="ds-stat-label">VERIFIED INGOTS</span>
+                <strong class="ds-stat-val num" id="ds-ingots">--</strong>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">TOTAL VERDICTS</span>
+                <strong class="ds-stat-val num" id="ds-verdicts">--</strong>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">COMPILER TARGET</span>
+                <strong class="ds-stat-val">Zig 0.17.0</strong>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">FORMAT</span>
+                <strong class="ds-stat-val">JSONL / Parquet</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dataset-probe-box">
+            <div class="probe-head mono">HUGGING FACE HUB TELEMETRY</div>
+            <p class="probe-copy">Check live availability and metadata for <code id="ds-repo-inline">ego0op/ingot-zig-olympics</code> on Hugging Face Hub.</p>
+            <div class="probe-actions">
+              <button type="button" class="btn btn-amber" id="btn-probe-hf">
+                <span class="btn-icon">&#9889;</span> Probe Hugging Face Dataset Stream
+              </button>
+              <a class="btn btn-ghost" id="link-hf-repo" href="https://huggingface.co/datasets/ego0op/ingot-zig-olympics" target="_blank" rel="noopener noreferrer">
+                Open Hub Page &nearr;
+              </a>
+            </div>
+            <div class="probe-output mono" id="hf-probe-output" hidden></div>
+          </div>
+        </div>
+
+        <div class="dataset-snippets">
+          <div class="snippet-tabs mono" role="tablist">
+            <button type="button" class="snippet-tab active" data-snippet="python">Python (datasets)</button>
+            <button type="button" class="snippet-tab" data-snippet="zig">Zig 0.17.0 Stream</button>
+            <button type="button" class="snippet-tab" data-snippet="cli">Hugging Face CLI</button>
+            <button type="button" class="btn btn-ghost btn-xs snippet-copy" id="btn-copy-snippet">Copy Snippet</button>
+          </div>
+          <pre class="snippet-code mono" id="dataset-snippet-code"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="arena-footer">
+    <div class="container footer-inner mono">
+      <div>
+        <strong>ZIG OLYMPICS</strong> &middot; Pure Vanilla HTML5 + ES2022 + WASM32-Freestanding &middot; Zero Build Step &middot; Zero External CDNs
+      </div>
+      <div class="text-muted">
+        Shortcuts: <kbd>Esc</kbd> close modal/inspector &middot; Deep-links: <code>#showcase:&lt;id&gt;</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Telemetry Tooltip (Shared by SVG Charts & Domain Heatmap) -->
+  <div class="floating-tooltip mono" id="floating-tooltip" role="tooltip" hidden></div>
+
+  <!-- Exhibit Source Inspector Modal -->
+  <div class="modal-backdrop" id="source-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog panel">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker mono" id="modal-kicker">UNMODIFIED VERIFIED SOURCE</div>
+          <h3 class="modal-title" id="modal-title">--</h3>
+        </div>
+        <div class="modal-head-actions">
+          <div class="pill-group" id="modal-tab-group">
+            <button type="button" class="pill active" data-modal-src="ingot">Unmodified Ingot</button>
+            <button type="button" class="pill" data-modal-src="wrapper">Argus Wrapper</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-copy">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-close" aria-label="Close source inspector">&times;</button>
+        </div>
+      </div>
+      <div class="modal-meta mono" id="modal-meta"></div>
+      <div class="modal-body code-scroll" id="modal-code">
+        <div class="empty-state mono">Loading source&hellip;</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.{
+    .name = .zig_olympics,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.0",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "exhibits",
+        "benchmark",
+        "LICENSE",
+        "README.md",
+    },
+    .fingerprint = 0xa356a54b41758fcb,
+}

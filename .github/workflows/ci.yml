@@ -1,0 +1,69 @@
+name: CI (Pure Zig 0.17.0)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  zig-matrix:
+    name: Zig 0.17.0 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Zig 0.17.0 (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz
+          mkdir -p /tmp/zig-0.17.0
+          tar -xf /tmp/zig.tar.xz -C /tmp/zig-0.17.0 --strip-components=1
+          echo "/tmp/zig-0.17.0" >> "$GITHUB_PATH"
+
+      - name: Install Zig 0.17.0 (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe -fsSL https://ziglang.org/download/0.17.0/zig-x86_64-windows-0.17.0.zip -o "$env:TEMP\zig.zip"
+          Expand-Archive -Path "$env:TEMP\zig.zip" -DestinationPath "$env:TEMP\zig-unpack" -Force
+          $zigDir = (Get-ChildItem "$env:TEMP\zig-unpack" -Directory | Select-Object -First 1).FullName
+          Add-Content -Path $env:GITHUB_PATH -Value $zigDir
+
+      - name: Verify Zig Version
+        run: zig version
+
+      - name: Check Formatting
+        run: zig fmt --check build.zig src/grader.zig src/forge.zig src/radar.zig src/serve.zig src/sync_site.zig src/wasm_test_runner.zig
+
+      - name: Build Native ReleaseFast Binaries
+        run: zig build -Doptimize=ReleaseFast --summary all
+
+      - name: Build Argus-Compatible WASM32 Exhibits
+        run: zig build exhibits --summary all
+
+      - name: Run All Unit Test Suites
+        run: zig build test --summary all
+
+      - name: Public Artifact Zero-Leak Check (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -rnE 'C:\\Users|C:/Users|file:///|nvapi-|gsk_|AIza|github_pat_|gho_[A-Za-z0-9]{8,}|ghp_[A-Za-z0-9]{8,}|hf_[A-Za-z0-9]{8,}' README.md data/ docs/ exhibits/ benchmark/ --exclude='*.wasm'; then
+            echo "ERROR: Forbidden leak pattern found in public artifacts!"
+            exit 1
+          fi
+          echo "Zero leaks confirmed across public artifacts."

@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-17",
+  "passes": 21,
+  "fails": 1,
+  "pass_rate": 95.5,
+  "tokens": 133709,
+  "cum_passes": 105,
+  "cum_tokens": 658044,
+  "mean_mutation": 0.838,
+  "perfect_100": 3,
+  "track_a_passes": 0,
+  "track_a_fails": 0,
+  "track_b_passes": 21,
+  "track_b_fails": 1
+}

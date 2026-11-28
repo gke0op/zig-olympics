@@ -1,0 +1,124 @@
+{
+  "exhibits": [
+    {
+      "slug": "delaunay_voronoi",
+      "title": "Bowyer-Watson Delaunay & Dual Voronoi",
+      "subtitle": "Live 2D Bowyer-Watson Delaunay triangulation and exact Sutherland-Hodgman dual Voronoi polygon clipping.",
+      "task": "4857c85883",
+      "house": "OR-Particle-1",
+      "model": "openrouter/particle-ai/particle-1:free",
+      "mutation": 0.83,
+      "tokens": 3543,
+      "sha256": "6a68c52a5e6b10c279963013926ae037dc3469a24e00c6db18e47125c234aee6",
+      "wasm": "wasm/exhibits/delaunay_voronoi.wasm",
+      "wasm_bytes": 33086,
+      "source_ingot": "data/exhibits/delaunay_voronoi_ingot.zig",
+      "source_wrapper": "data/exhibits/delaunay_voronoi_wrapper.zig",
+      "interaction_hint": "Move pointer to steer the focal crystal site; hold mouse button to magnetically warp surrounding cells and trigger live edge flips.",
+      "params": [
+        { "idx": 0, "label": "Crystal Sites", "default": 0.55 },
+        { "idx": 1, "label": "Delaunay Dual", "default": 0.45 }
+      ]
+    },
+    {
+      "slug": "gray_scott_pde",
+      "title": "Gray-Scott Reaction-Diffusion PDE",
+      "subtitle": "Two-species Pearson (1993) reaction-diffusion solver with 9-point zero-flux Laplacian generating coral, stripes, and spots.",
+      "task": "11d860050b",
+      "house": "OR-Dots-3",
+      "model": "openrouter/dots-studio/dots-3-note-preview:free",
+      "mutation": 0.83,
+      "tokens": 4605,
+      "sha256": "62f5ab3194377b243e55c5b96b932228979bdbf42bef1f4473f42b02a4b410af",
+      "wasm": "wasm/exhibits/gray_scott_pde.wasm",
+      "wasm_bytes": 22371,
+      "source_ingot": "data/exhibits/gray_scott_pde_ingot.zig",
+      "source_wrapper": "data/exhibits/gray_scott_pde_wrapper.zig",
+      "interaction_hint": "Drag across the field to paint fresh activator reagent; sweep Feed (f) and Kill (k) to shift between stripes, mitosis, and coral.",
+      "params": [
+        { "idx": 0, "label": "Feed Rate (f)", "default": 0.55 },
+        { "idx": 1, "label": "Kill Rate (k)", "default": 0.50 }
+      ]
+    },
+    {
+      "slug": "verlet_cloth",
+      "title": "2D Verlet Cloth & Soft-Body Mesh",
+      "subtitle": "Position-based Verlet integration with iterative structural and shear distance constraints under layered wind gusts.",
+      "task": "4ce2ba8877",
+      "house": "OR-Particle-1",
+      "model": "openrouter/particle-ai/particle-1:free",
+      "mutation": 0.92,
+      "tokens": 3068,
+      "sha256": "e0d74d5f743367da59354e3cfcc437703a03ca76d825bbf474d61d8619e2641d",
+      "wasm": "wasm/exhibits/verlet_cloth.wasm",
+      "wasm_bytes": 28331,
+      "source_ingot": "data/exhibits/verlet_cloth_ingot.zig",
+      "source_wrapper": "data/exhibits/verlet_cloth_wrapper.zig",
+      "interaction_hint": "Hover to sweep breeze across the weave; click and drag to grab, stretch, and fling the cloth tapestry.",
+      "params": [
+        { "idx": 0, "label": "Wind Force", "default": 0.45 },
+        { "idx": 1, "label": "Stiffness", "default": 0.65 }
+      ]
+    },
+    {
+      "slug": "noise_fbm",
+      "title": "Perlin, Simplex & Worley fBm Terrain",
+      "subtitle": "Domain-warped topographic synthesis combining real Perlin fBm, Simplex vector warp, and Worley cellular distance.",
+      "task": "9380fcb823",
+      "house": "OR-Particle-1",
+      "model": "openrouter/particle-ai/particle-1:free",
+      "mutation": 0.92,
+      "tokens": 4099,
+      "sha256": "65e54c94b9aa2db2adb375196d688350bd84f57bb99ef31cdea1220883a7fb28",
+      "wasm": "wasm/exhibits/noise_fbm.wasm",
+      "wasm_bytes": 25408,
+      "source_ingot": "data/exhibits/noise_fbm_ingot.zig",
+      "source_wrapper": "data/exhibits/noise_fbm_wrapper.zig",
+      "interaction_hint": "Move pointer to steer the vortex domain-warp lens; hold mouse button to amplify the topographic swirl.",
+      "params": [
+        { "idx": 0, "label": "Scale & Octaves", "default": 0.50 },
+        { "idx": 1, "label": "fBm ↔ Worley", "default": 0.45 }
+      ]
+    },
+    {
+      "slug": "fabrik_ik",
+      "title": "Dual FABRIK vs CCD Inverse Kinematics",
+      "subtitle": "Simultaneous articulated multi-joint arms comparing FABRIK (amber) and Cyclic Coordinate Descent (cyan) live.",
+      "task": "16813ed8ba",
+      "house": "OR-Particle-1",
+      "model": "openrouter/particle-ai/particle-1:free",
+      "mutation": 0.83,
+      "tokens": 5121,
+      "sha256": "4970adb8e812b2c819fe5144d413397c207c83bc2166aa0057c5b8ee8a1148a9",
+      "wasm": "wasm/exhibits/fabrik_ik.wasm",
+      "wasm_bytes": 30633,
+      "source_ingot": "data/exhibits/fabrik_ik_ingot.zig",
+      "source_wrapper": "data/exhibits/fabrik_ik_wrapper.zig",
+      "interaction_hint": "Move pointer inside or beyond the workspace reach rings to watch FABRIK and CCD solve the same target in real time.",
+      "params": [
+        { "idx": 0, "label": "Joint Segments", "default": 0.50 },
+        { "idx": 1, "label": "Solver Iters", "default": 0.55 }
+      ]
+    },
+    {
+      "slug": "gemini_showcase",
+      "title": "Kruskal Labyrinth & Live A*/BFS Solver",
+      "subtitle": "Randomized Kruskal DSU spanning-tree maze generation with real-time A* shortest-path routing verified against BFS.",
+      "task": "8f4b9a5e60",
+      "house": "GM-Gemini-3.6-Flash",
+      "model": "gemini/gemini-3.6-flash",
+      "mutation": 0.83,
+      "tokens": 5472,
+      "sha256": "0d5f6eca7035c650708307bdaae0896468c281328bb5e298c129d4e361e2523b",
+      "wasm": "wasm/exhibits/gemini_showcase.wasm",
+      "wasm_bytes": 30013,
+      "source_ingot": "data/exhibits/gemini_showcase_ingot.zig",
+      "source_wrapper": "data/exhibits/gemini_showcase_wrapper.zig",
+      "interaction_hint": "Hover any chamber to reroute the live A* beam; hold mouse button to relocate the cyan Start portal.",
+      "params": [
+        { "idx": 0, "label": "Grid Density", "default": 0.50 },
+        { "idx": 1, "label": "Topology Seed", "default": 0.35 }
+      ]
+    }
+  ]
+}
