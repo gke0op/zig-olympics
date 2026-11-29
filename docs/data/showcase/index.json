@@ -506,25 +506,25 @@
       "wasm_test": "wasm/tests/900c31e21e_or03.wasm"
     },
     {
-      "id": "d59161b8f9_or01",
-      "task": "d59161b8f9",
-      "title": "Decision-Feedback Equalizer (DFE) and LMS adaptive tapped-delay ISI channel equalizer",
-      "domain": "information and coding theory",
+      "id": "16d1668259_or02",
+      "task": "16d1668259",
+      "title": "Nix/Bazel Content-Addressed Build Action DAG Cache & Early Cutoff",
+      "domain": "systems and comptime",
       "house": "GM-Gemini-3.5-Lite",
       "model": "gemini/gemini-3.5-flash-lite",
       "track": "A",
-      "athlete": "Pulsar",
-      "date": "2026-11-28",
-      "sha256": "6e2a5f2340e75ee786902b5830ed822c9f152534131b164afcf92c42b364b290",
+      "athlete": "Quasar",
+      "date": "2026-11-29",
+      "sha256": "4e658f21e01df114b05c36d0a3d71ff0b7defe8300b7a9e0f1405d2d147e2c91",
       "mutation": 1,
-      "mutants": 12,
+      "mutants": 6,
       "tests": 7,
-      "asserts": 16,
-      "lines": 248,
-      "tokens": 2379,
-      "zlib_ratio": 0.25,
-      "file": "data/showcase/d59161b8f9_or01.zig",
-      "wasm_test": "wasm/tests/d59161b8f9_or01.wasm"
+      "asserts": 15,
+      "lines": 274,
+      "tokens": 2509,
+      "zlib_ratio": 0.23,
+      "file": "data/showcase/16d1668259_or02.zig",
+      "wasm_test": "wasm/tests/16d1668259_or02.wasm"
     }
   ]
 }
