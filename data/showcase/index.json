@@ -380,6 +380,27 @@
       "wasm_test": "wasm/tests/84c7c6c85f_or02.wasm"
     },
     {
+      "id": "284e0467df_or01",
+      "task": "284e0467df",
+      "title": "Buchberger Gröbner basis reducer for bivariate/trivariate rational polynomial ideals",
+      "domain": "symbolic and abstract math",
+      "house": "NV-Direct-Super-120B",
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "track": "A",
+      "athlete": "Pulsar",
+      "date": "2026-11-29",
+      "sha256": "5b7c6d3ba4d1e93e1bce4d02adf11642ae1d03fe27040472c8eb5b625d94f45f",
+      "mutation": 1,
+      "mutants": 12,
+      "tests": 8,
+      "asserts": 31,
+      "lines": 369,
+      "tokens": 3745,
+      "zlib_ratio": 0.216,
+      "file": "data/showcase/284e0467df_or01.zig",
+      "wasm_test": "wasm/tests/284e0467df_or01.wasm"
+    },
+    {
       "id": "d9fdcc19db_ath24",
       "task": "d9fdcc19db",
       "title": "strided N-dimensional tensor view with reshape, transpose and slice",
@@ -504,27 +525,6 @@
       "zlib_ratio": 0.25,
       "file": "data/showcase/d59161b8f9_or01.zig",
       "wasm_test": "wasm/tests/d59161b8f9_or01.wasm"
-    },
-    {
-      "id": "3db2739c45_or01",
-      "task": "3db2739c45",
-      "title": "APL / BQN rank-polymorphic array combinator interpreter",
-      "domain": "compilers and languages",
-      "house": "NV-Direct-Super-120B",
-      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-      "track": "A",
-      "athlete": "Pulsar",
-      "date": "2026-11-28",
-      "sha256": "4380f11fa3c5efa8f1d06da4bb6f0513ae94c92093fa035039d2fbd4218b184b",
-      "mutation": 1,
-      "mutants": 12,
-      "tests": 11,
-      "asserts": 43,
-      "lines": 216,
-      "tokens": 2273,
-      "zlib_ratio": 0.221,
-      "file": "data/showcase/3db2739c45_or01.zig",
-      "wasm_test": "wasm/tests/3db2739c45_or01.wasm"
     }
   ]
 }
