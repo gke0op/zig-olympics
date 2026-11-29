@@ -243,17 +243,32 @@
     {
       "date": "2026-11-28",
       "passes": 270,
-      "fails": 510,
-      "pass_rate": 34.6,
+      "fails": 559,
+      "pass_rate": 32.6,
       "tokens": 966921,
       "cum_passes": 1984,
       "cum_tokens": 7277976,
       "mean_mutation": 0.768,
       "perfect_100": 16,
       "track_a_passes": 268,
-      "track_a_fails": 509,
+      "track_a_fails": 558,
       "track_b_passes": 2,
       "track_b_fails": 1
+    },
+    {
+      "date": "2026-11-29",
+      "passes": 28,
+      "fails": 69,
+      "pass_rate": 28.9,
+      "tokens": 107586,
+      "cum_passes": 2012,
+      "cum_tokens": 7385562,
+      "mean_mutation": 0.81,
+      "perfect_100": 3,
+      "track_a_passes": 26,
+      "track_a_fails": 69,
+      "track_b_passes": 2,
+      "track_b_fails": 0
     }
   ]
 }
