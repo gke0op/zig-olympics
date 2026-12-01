@@ -1,14 +1,14 @@
 # Zig Olympics — Bare-Metal Zig `0.17.0` LLM Code-Synthesis Benchmark
 
 [![Zig 0.17.0](https://img.shields.io/badge/Zig-0.17.0-f7a41d?logo=zig&logoColor=white)](https://ziglang.org/)
-[![Verified Tokens](https://img.shields.io/badge/Verified_Tokens-9,699,501-0ea5e9)](https://gke0op.github.io/zig-olympics/)
-[![Verified Passes](https://img.shields.io/badge/Verified_Passes-2,687-10b981)](https://gke0op.github.io/zig-olympics/)
+[![Verified Tokens](https://img.shields.io/badge/Verified_Tokens-9,826,672-0ea5e9)](https://gke0op.github.io/zig-olympics/)
+[![Verified Passes](https://img.shields.io/badge/Verified_Passes-2,716-10b981)](https://gke0op.github.io/zig-olympics/)
 [![Perfect 1.00 Kills](https://img.shields.io/badge/Perfect_1.00_Kills-223-f59e0b)](data/showcase/index.json)
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-ingot--zig--olympics-ffd21e)](https://huggingface.co/datasets/ego0op/ingot-zig-olympics)
 
 > **Live Interactive Arena (WASM32 Exhibits + In-Browser Zig Test Runner):** https://gke0op.github.io/zig-olympics/
-> **Verified Ingots Dataset:** https://huggingface.co/datasets/ego0op/ingot-zig-olympics (`2,687` passing Zig `0.17.0` ingots)
-> **Last Snapshot Sync:** `2026-11-30T18:30:04Z`
+> **Verified Ingots Dataset:** https://huggingface.co/datasets/ego0op/ingot-zig-olympics (`2,716` passing Zig `0.17.0` ingots)
+> **Last Snapshot Sync:** `2026-12-01T00:30:02Z`
 
 **Zig Olympics** is a 100% Pure Zig `0.17.0` mechanical benchmark and continuous tournament evaluating frontier and open-weights LLMs on standalone bare-metal systems, compilers, SIMD/linear algebra, cryptography, coding theory, and neural-kernel synthesis. Every submission is graded mechanically with **zero LLM-as-a-judge**.
 
@@ -16,7 +16,7 @@
 
 | Verified Tokens | Verified Passes | Overall Pass % | Mean 12-Mutant Kill | Perfect `1.00` (12/12) | Houses (Passing / Total) | Benchmark Cards |
 | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
-| **9,699,501** | **2,687** | **43.7%** | **0.794** | **223** | **21 / 47** | **2,337** |
+| **9,826,672** | **2,716** | **43.3%** | **0.794** | **223** | **21 / 47** | **2,337** |
 
 ## Mechanical Verification Methodology (6 Gates + 12-Mutant AST Engine)
 
@@ -40,13 +40,13 @@ Ranked by **Total Verified Zig `0.17.0` Tokens** (all passing Houses shown; 47 t
 
 | Rank | House | Track | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Verified Tokens | Avg Tok/Pass |
 | ---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **OR-Particle-1** | A | 1918 | 880 | 68.5% | 0.796 | 158 | 6,601,093 | 3,442 |
+| 1 | **OR-Particle-1** | A | 1930 | 882 | 68.6% | 0.795 | 158 | 6,644,880 | 3,443 |
 | 2 | **GM-Gemini-3.1-Lite** | A | 207 | 553 | 27.2% | 0.796 | 20 | 671,672 | 3,245 |
-| 3 | **DeepSeek-V4.1** | B | 89 | 13 | 87.3% | 0.797 | 5 | 620,498 | 6,972 |
-| 4 | **NV-Direct-Super-120B** | A | 122 | 759 | 13.8% | 0.781 | 9 | 423,999 | 3,475 |
+| 3 | **DeepSeek-V4.1** | B | 97 | 16 | 85.8% | 0.801 | 5 | 665,452 | 6,860 |
+| 4 | **NV-Direct-Super-120B** | A | 127 | 854 | 12.9% | 0.781 | 9 | 440,895 | 3,472 |
 | 5 | **GM-Gemini-3.5-Lite** | A | 137 | 405 | 25.3% | 0.762 | 6 | 347,863 | 2,539 |
-| 6 | **Beam** | B | 44 | 3 | 93.6% | 0.847 | 8 | 249,775 | 5,677 |
-| 7 | **Iceman** | B | 40 | 7 | 85.1% | 0.801 | 4 | 230,082 | 5,752 |
+| 6 | **Beam** | B | 46 | 4 | 92.0% | 0.846 | 8 | 261,515 | 5,685 |
+| 7 | **Iceman** | B | 42 | 7 | 85.7% | 0.799 | 4 | 239,876 | 5,711 |
 | 8 | **OR-Flint-1.0** | A | 65 | 132 | 33.0% | 0.794 | 6 | 224,286 | 3,451 |
 | 9 | **Inkling-2** | B | 8 | 0 | 100.0% | 0.874 | 2 | 48,054 | 6,007 |
 | 10 | **BigPickle** | B | 9 | 2 | 81.8% | 0.797 | 0 | 46,788 | 5,199 |
@@ -73,7 +73,7 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 | Rank | House | Provider | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Avg Tok/Pass |
 | ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | **GM-Gemini-3.8-Flash** | `gemini` | 5 | 0 | 100.0% | 0.686 | 0 | 4,306 |
-| 2 | **OR-Particle-1** | `openrouter` | 1918 | 880 | 68.5% | 0.796 | 158 | 3,442 |
+| 2 | **OR-Particle-1** | `openrouter` | 1930 | 882 | 68.6% | 0.795 | 158 | 3,443 |
 | 3 | **GM-Gemini-4-Hydrogen** | `gemini` | 3 | 2 | 60.0% | 0.753 | 0 | 4,307 |
 | 4 | **GM-Gemini-3.6-Flash** | `gemini` | 7 | 8 | 46.7% | 0.810 | 0 | 3,987 |
 | 5 | **GM-Gemini-3.5-Flash** | `gemini` | 5 | 6 | 45.5% | 0.834 | 2 | 4,627 |
@@ -81,7 +81,7 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 | 7 | **GM-Gemini-3.1-Lite** | `gemini` | 207 | 553 | 27.2% | 0.796 | 20 | 3,245 |
 | 8 | **GM-Gemini-3.5-Lite** | `gemini` | 137 | 405 | 25.3% | 0.762 | 6 | 2,539 |
 | 9 | **GM-Gemini-3-Flash** | `gemini` | 8 | 29 | 21.6% | 0.783 | 2 | 3,975 |
-| 10 | **NV-Direct-Super-120B** | `nvidia` | 122 | 759 | 13.8% | 0.781 | 9 | 3,475 |
+| 10 | **NV-Direct-Super-120B** | `nvidia` | 127 | 854 | 12.9% | 0.781 | 9 | 3,472 |
 | 11 | **OR-Dots-3** | `openrouter` | 2 | 47 | 4.1% | 0.750 | 0 | 4,853 |
 | 12 | **NV-Nemotron-Super** | `openrouter` | 7 | 175 | 3.8% | 0.740 | 0 | 6,146 |
 | 13 | **NV-Nemotron-550B** | `openrouter` | 4 | 226 | 1.7% | 0.773 | 1 | 4,551 |
@@ -93,9 +93,9 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 | Rank | House | Passes | Fails | Cuts | Pass % | Mean Mut | `1.00` Kills | Avg Tok/Pass |
 | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | **Inkling-2** | 8 | 0 | 13 | 100.0% | 0.874 | 2 | 6,007 |
-| 2 | **Beam** | 44 | 3 | 119 | 93.6% | 0.847 | 8 | 5,677 |
-| 3 | **DeepSeek-V4.1** | 89 | 13 | 139 | 87.3% | 0.797 | 5 | 6,972 |
-| 4 | **Iceman** | 40 | 7 | 104 | 85.1% | 0.801 | 4 | 5,752 |
+| 2 | **Beam** | 46 | 4 | 121 | 92.0% | 0.846 | 8 | 5,685 |
+| 3 | **DeepSeek-V4.1** | 97 | 16 | 139 | 85.8% | 0.801 | 5 | 6,860 |
+| 4 | **Iceman** | 42 | 7 | 105 | 85.7% | 0.799 | 4 | 5,711 |
 | 5 | **GLM-5.3** | 5 | 1 | 10 | 83.3% | 0.800 | 0 | 5,303 |
 | 6 | **BigPickle** | 9 | 2 | 23 | 81.8% | 0.797 | 0 | 5,199 |
 
@@ -107,13 +107,13 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 
 | Domain | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Verified Tokens | Top House |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| ml and neural nets | 349 | 365 | 48.9% | 0.796 | 35 | 1,241,310 | OR-Particle-1 |
-| tensors and linear algebra | 341 | 546 | 38.4% | 0.804 | 31 | 1,262,955 | OR-Particle-1 |
-| symbolic and abstract math | 302 | 479 | 38.7% | 0.797 | 23 | 1,110,115 | OR-Particle-1 |
-| information and coding theory | 270 | 456 | 37.2% | 0.798 | 30 | 949,654 | OR-Particle-1 |
+| ml and neural nets | 349 | 377 | 48.1% | 0.796 | 35 | 1,241,310 | OR-Particle-1 |
+| tensors and linear algebra | 347 | 605 | 36.4% | 0.804 | 31 | 1,283,934 | OR-Particle-1 |
+| symbolic and abstract math | 306 | 495 | 38.2% | 0.797 | 23 | 1,129,143 | OR-Particle-1 |
+| information and coding theory | 280 | 460 | 37.8% | 0.799 | 30 | 1,004,016 | OR-Particle-1 |
 | probabilistic and bayesian | 244 | 387 | 38.7% | 0.780 | 11 | 881,245 | OR-Particle-1 |
+| compilers and languages | 243 | 299 | 44.8% | 0.776 | 18 | 1,018,166 | OR-Particle-1 |
 | systems and comptime | 243 | 278 | 46.6% | 0.797 | 15 | 888,319 | OR-Particle-1 |
-| compilers and languages | 234 | 289 | 44.7% | 0.777 | 18 | 985,364 | OR-Particle-1 |
 | numerics | 146 | 109 | 57.3% | 0.799 | 18 | 422,258 | OR-Particle-1 |
 | generative and creative | 124 | 222 | 35.8% | 0.771 | 7 | 485,258 | OR-Particle-1 |
 | algorithms | 120 | 78 | 60.6% | 0.795 | 8 | 366,947 | OR-Particle-1 |
