@@ -1,15 +1,15 @@
 {
   "date": "2026-12-01",
-  "passes": 340,
-  "fails": 424,
-  "pass_rate": 44.5,
-  "tokens": 1180057,
-  "cum_passes": 3030,
-  "cum_tokens": 10889352,
+  "passes": 345,
+  "fails": 452,
+  "pass_rate": 43.3,
+  "tokens": 1192817,
+  "cum_passes": 3035,
+  "cum_tokens": 10902112,
   "mean_mutation": 0.775,
   "perfect_100": 18,
-  "track_a_passes": 328,
-  "track_a_fails": 420,
+  "track_a_passes": 333,
+  "track_a_fails": 448,
   "track_b_passes": 12,
   "track_b_fails": 4
 }
