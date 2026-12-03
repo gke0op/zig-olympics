@@ -401,6 +401,27 @@
       "wasm_test": "wasm/tests/284e0467df_or01.wasm"
     },
     {
+      "id": "a96533f4dd_or01",
+      "task": "a96533f4dd",
+      "title": "PTHash &CHD Hash-and-Displace Minimal Perfect Hash Function Bucket-Size Bucketer",
+      "domain": "information and coding theory",
+      "house": "NV-Step-5-Preview",
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "track": "A",
+      "athlete": "Pulsar",
+      "date": "2026-12-03",
+      "sha256": "c40a0485eebac067bf51e802765d7a71222c6e45e5b8a5d2c45db9611adbd2de",
+      "mutation": 1,
+      "mutants": 10,
+      "tests": 6,
+      "asserts": 15,
+      "lines": 331,
+      "tokens": 3693,
+      "zlib_ratio": 0.251,
+      "file": "data/showcase/a96533f4dd_or01.zig",
+      "wasm_test": "wasm/tests/a96533f4dd_or01.wasm"
+    },
+    {
       "id": "fb8a71c67c_or04",
       "task": "fb8a71c67c",
       "title": "Red-Black Gauss-Seidel, Symmetric SOR, and Chebyshev semi-iterative polynomial PDE smoothers",
@@ -504,27 +525,6 @@
       "zlib_ratio": 0.198,
       "file": "data/showcase/900c31e21e_or03.zig",
       "wasm_test": "wasm/tests/900c31e21e_or03.wasm"
-    },
-    {
-      "id": "16d1668259_or02",
-      "task": "16d1668259",
-      "title": "Nix/Bazel Content-Addressed Build Action DAG Cache & Early Cutoff",
-      "domain": "systems and comptime",
-      "house": "GM-Gemini-3.5-Lite",
-      "model": "gemini/gemini-3.5-flash-lite",
-      "track": "A",
-      "athlete": "Quasar",
-      "date": "2026-11-29",
-      "sha256": "4e658f21e01df114b05c36d0a3d71ff0b7defe8300b7a9e0f1405d2d147e2c91",
-      "mutation": 1,
-      "mutants": 6,
-      "tests": 7,
-      "asserts": 15,
-      "lines": 274,
-      "tokens": 2509,
-      "zlib_ratio": 0.23,
-      "file": "data/showcase/16d1668259_or02.zig",
-      "wasm_test": "wasm/tests/16d1668259_or02.wasm"
     }
   ]
 }
