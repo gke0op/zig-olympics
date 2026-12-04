@@ -317,18 +317,33 @@
     },
     {
       "date": "2026-12-03",
-      "passes": 245,
-      "fails": 595,
-      "pass_rate": 29.2,
-      "tokens": 845912,
-      "cum_passes": 3403,
-      "cum_tokens": 12144433,
-      "mean_mutation": 0.776,
-      "perfect_100": 17,
-      "track_a_passes": 236,
-      "track_a_fails": 591,
+      "passes": 254,
+      "fails": 642,
+      "pass_rate": 28.3,
+      "tokens": 877851,
+      "cum_passes": 3412,
+      "cum_tokens": 12176372,
+      "mean_mutation": 0.778,
+      "perfect_100": 18,
+      "track_a_passes": 245,
+      "track_a_fails": 638,
       "track_b_passes": 9,
       "track_b_fails": 4
+    },
+    {
+      "date": "2026-12-04",
+      "passes": 29,
+      "fails": 70,
+      "pass_rate": 29.3,
+      "tokens": 116499,
+      "cum_passes": 3441,
+      "cum_tokens": 12292871,
+      "mean_mutation": 0.843,
+      "perfect_100": 3,
+      "track_a_passes": 18,
+      "track_a_fails": 70,
+      "track_b_passes": 11,
+      "track_b_fails": 0
     }
   ]
 }
