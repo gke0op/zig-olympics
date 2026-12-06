@@ -1,14 +1,14 @@
 # Zig Olympics — Bare-Metal Zig `0.17.0` LLM Code-Synthesis Benchmark
 
 [![Zig 0.17.0](https://img.shields.io/badge/Zig-0.17.0-f7a41d?logo=zig&logoColor=white)](https://ziglang.org/)
-[![Verified Tokens](https://img.shields.io/badge/Verified_Tokens-14,158,028-0ea5e9)](https://gke0op.github.io/zig-olympics/)
-[![Verified Passes](https://img.shields.io/badge/Verified_Passes-3,903-10b981)](https://gke0op.github.io/zig-olympics/)
-[![Perfect 1.00 Kills](https://img.shields.io/badge/Perfect_1.00_Kills-299-f59e0b)](data/showcase/index.json)
+[![Verified Tokens](https://img.shields.io/badge/Verified_Tokens-14,441,575-0ea5e9)](https://gke0op.github.io/zig-olympics/)
+[![Verified Passes](https://img.shields.io/badge/Verified_Passes-3,964-10b981)](https://gke0op.github.io/zig-olympics/)
+[![Perfect 1.00 Kills](https://img.shields.io/badge/Perfect_1.00_Kills-302-f59e0b)](data/showcase/index.json)
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-ingot--zig--olympics-ffd21e)](https://huggingface.co/datasets/ego0op/ingot-zig-olympics)
 
 > **Live Interactive Arena (WASM32 Exhibits + In-Browser Zig Test Runner):** https://gke0op.github.io/zig-olympics/
-> **Verified Ingots Dataset:** https://huggingface.co/datasets/ego0op/ingot-zig-olympics (`3,903` passing Zig `0.17.0` ingots)
-> **Last Snapshot Sync:** `2026-12-06T00:30:02Z`
+> **Verified Ingots Dataset:** https://huggingface.co/datasets/ego0op/ingot-zig-olympics (`3,964` passing Zig `0.17.0` ingots)
+> **Last Snapshot Sync:** `2026-12-06T06:30:03Z`
 
 **Zig Olympics** is a 100% Pure Zig `0.17.0` mechanical benchmark and continuous tournament evaluating frontier and open-weights LLMs on standalone bare-metal systems, compilers, SIMD/linear algebra, cryptography, coding theory, and neural-kernel synthesis. Every submission is graded mechanically with **zero LLM-as-a-judge**.
 
@@ -16,7 +16,7 @@
 
 | Verified Tokens | Verified Passes | Overall Pass % | Mean 12-Mutant Kill | Perfect `1.00` (12/12) | Houses (Passing / Total) | Benchmark Cards |
 | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
-| **14,158,028** | **3,903** | **38.3%** | **0.790** | **299** | **27 / 56** | **3,592** |
+| **14,441,575** | **3,964** | **38.4%** | **0.790** | **302** | **27 / 56** | **3,592** |
 
 ## Mechanical Verification Methodology (6 Gates + 12-Mutant AST Engine)
 
@@ -41,12 +41,12 @@ Ranked by **Total Verified Zig `0.17.0` Tokens** (all passing Houses shown; 56 t
 | Rank | House | Track | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Verified Tokens | Avg Tok/Pass |
 | ---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | **OR-Particle-1** | A | 2147 | 925 | 69.9% | 0.794 | 175 | 7,400,726 | 3,447 |
-| 2 | **GM-Gemini-3.1-Lite** | A | 340 | 964 | 26.1% | 0.790 | 29 | 1,115,865 | 3,282 |
-| 3 | **NV-Direct-Super-120B** | A | 333 | 2398 | 12.2% | 0.788 | 23 | 1,114,091 | 3,346 |
+| 2 | **NV-Direct-Super-120B** | A | 342 | 2459 | 12.2% | 0.788 | 24 | 1,145,656 | 3,350 |
+| 3 | **GM-Gemini-3.1-Lite** | A | 340 | 964 | 26.1% | 0.790 | 29 | 1,115,865 | 3,282 |
 | 4 | **DeepSeek-V4.1** | B | 139 | 24 | 85.3% | 0.811 | 9 | 914,631 | 6,580 |
-| 5 | **GM-Gemini-3.5-Lite** | A | 317 | 902 | 26.0% | 0.761 | 11 | 822,938 | 2,596 |
-| 6 | **NV-Inkling-2** | A | 233 | 109 | 68.1% | 0.779 | 14 | 806,329 | 3,461 |
-| 7 | **OR-Tinsel-Alpha** | A | 91 | 26 | 77.8% | 0.781 | 5 | 510,366 | 5,608 |
+| 5 | **NV-Inkling-2** | A | 251 | 113 | 69.0% | 0.783 | 15 | 867,059 | 3,454 |
+| 6 | **GM-Gemini-3.5-Lite** | A | 317 | 902 | 26.0% | 0.761 | 11 | 822,938 | 2,596 |
+| 7 | **OR-Tinsel-Alpha** | A | 124 | 34 | 78.5% | 0.785 | 6 | 698,007 | 5,629 |
 | 8 | **Iceman** | B | 50 | 11 | 82.0% | 0.790 | 4 | 282,869 | 5,657 |
 | 9 | **Beam** | B | 46 | 6 | 88.5% | 0.846 | 8 | 261,515 | 5,685 |
 | 10 | **OR-Flint-1.0** | A | 69 | 137 | 33.5% | 0.789 | 6 | 231,825 | 3,360 |
@@ -57,9 +57,9 @@ Ranked by **Total Verified Zig `0.17.0` Tokens** (all passing Houses shown; 56 t
 | 15 | **Inkling-2** | B | 8 | 0 | 100.0% | 0.874 | 2 | 48,054 | 6,007 |
 | 16 | **BigPickle** | B | 9 | 2 | 81.8% | 0.797 | 0 | 46,788 | 5,199 |
 | 17 | **GM-Gemini-3.5-Flash** | A | 11 | 12 | 47.8% | 0.789 | 2 | 44,371 | 4,034 |
-| 18 | **NV-Nemotron-Super** | A | 7 | 175 | 3.8% | 0.740 | 0 | 43,022 | 6,146 |
-| 19 | **GM-Gemini-3.6-Flash** | A | 11 | 12 | 47.8% | 0.778 | 0 | 42,703 | 3,882 |
-| 20 | **NV-Step-5-Preview** | A | 11 | 21 | 34.4% | 0.782 | 2 | 39,560 | 3,596 |
+| 18 | **NV-Step-5-Preview** | A | 12 | 21 | 36.4% | 0.786 | 2 | 43,171 | 3,598 |
+| 19 | **NV-Nemotron-Super** | A | 7 | 175 | 3.8% | 0.740 | 0 | 43,022 | 6,146 |
+| 20 | **GM-Gemini-3.6-Flash** | A | 11 | 12 | 47.8% | 0.778 | 0 | 42,703 | 3,882 |
 | 21 | **GM-Gemini-3.8-Flash** | A | 7 | 1 | 87.5% | 0.681 | 0 | 30,328 | 4,333 |
 | 22 | **GLM-5.3** | B | 5 | 1 | 83.3% | 0.800 | 0 | 26,514 | 5,303 |
 | 23 | **NV-Nemotron-550B** | A | 4 | 226 | 1.7% | 0.773 | 1 | 18,203 | 4,551 |
@@ -80,18 +80,18 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 | ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | **GM-Gemini-3.8-Flash** | `gemini` | 7 | 1 | 87.5% | 0.681 | 0 | 4,333 |
 | 2 | **GM-Gemini-4-Hydrogen** | `gemini` | 15 | 3 | 83.3% | 0.801 | 2 | 4,417 |
-| 3 | **OR-Tinsel-Alpha** | `openrouter` | 91 | 26 | 77.8% | 0.781 | 5 | 5,608 |
+| 3 | **OR-Tinsel-Alpha** | `openrouter` | 124 | 34 | 78.5% | 0.785 | 6 | 5,629 |
 | 4 | **OR-Particle-1** | `openrouter` | 2147 | 925 | 69.9% | 0.794 | 175 | 3,447 |
-| 5 | **NV-Inkling-2** | `nvidia` | 233 | 109 | 68.1% | 0.779 | 14 | 3,461 |
+| 5 | **NV-Inkling-2** | `nvidia` | 251 | 113 | 69.0% | 0.783 | 15 | 3,454 |
 | 6 | **GM-Gemini-3.5-Flash** | `gemini` | 11 | 12 | 47.8% | 0.789 | 2 | 4,034 |
 | 7 | **GM-Gemini-3.6-Flash** | `gemini` | 11 | 12 | 47.8% | 0.778 | 0 | 3,882 |
 | 8 | **GM-Gemini-3.7-Flash** | `gemini` | 2 | 3 | 40.0% | 0.750 | 0 | 5,157 |
-| 9 | **NV-Step-5-Preview** | `nvidia` | 11 | 21 | 34.4% | 0.782 | 2 | 3,596 |
+| 9 | **NV-Step-5-Preview** | `nvidia` | 12 | 21 | 36.4% | 0.786 | 2 | 3,598 |
 | 10 | **OR-Flint-1.0** | `openrouter` | 69 | 137 | 33.5% | 0.789 | 6 | 3,360 |
 | 11 | **GM-Gemini-3.1-Lite** | `gemini` | 340 | 964 | 26.1% | 0.790 | 29 | 3,282 |
 | 12 | **GM-Gemini-3.5-Lite** | `gemini` | 317 | 902 | 26.0% | 0.761 | 11 | 2,596 |
 | 13 | **GM-Gemini-3-Flash** | `gemini` | 15 | 58 | 20.5% | 0.769 | 3 | 3,827 |
-| 14 | **NV-Direct-Super-120B** | `nvidia` | 333 | 2398 | 12.2% | 0.788 | 23 | 3,346 |
+| 14 | **NV-Direct-Super-120B** | `nvidia` | 342 | 2459 | 12.2% | 0.788 | 24 | 3,350 |
 | 15 | **OR-Dots-3** | `openrouter` | 2 | 47 | 4.1% | 0.750 | 0 | 4,853 |
 | 16 | **NV-Nemotron-Super** | `openrouter` | 7 | 175 | 3.8% | 0.740 | 0 | 6,146 |
 | 17 | **NV-Nemotron-550B** | `openrouter` | 4 | 226 | 1.7% | 0.773 | 1 | 4,551 |
@@ -118,14 +118,14 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 
 | Domain | Passes | Fails | Pass % | Mean Mut | `1.00` Kills | Verified Tokens | Top House |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| ml and neural nets | 587 | 749 | 43.9% | 0.788 | 51 | 2,079,014 | OR-Particle-1 |
-| tensors and linear algebra | 545 | 1140 | 32.3% | 0.796 | 40 | 2,010,075 | OR-Particle-1 |
-| symbolic and abstract math | 483 | 910 | 34.7% | 0.797 | 36 | 1,796,300 | OR-Particle-1 |
-| information and coding theory | 442 | 823 | 34.9% | 0.792 | 42 | 1,579,910 | OR-Particle-1 |
-| systems and comptime | 389 | 485 | 44.5% | 0.788 | 23 | 1,417,741 | OR-Particle-1 |
-| probabilistic and bayesian | 380 | 865 | 30.5% | 0.779 | 20 | 1,361,716 | OR-Particle-1 |
-| compilers and languages | 314 | 494 | 38.9% | 0.778 | 21 | 1,333,556 | OR-Particle-1 |
-| generative and creative | 181 | 362 | 33.3% | 0.772 | 12 | 678,014 | OR-Particle-1 |
+| ml and neural nets | 597 | 766 | 43.8% | 0.788 | 51 | 2,133,525 | OR-Particle-1 |
+| tensors and linear algebra | 556 | 1159 | 32.4% | 0.796 | 40 | 2,057,153 | OR-Particle-1 |
+| symbolic and abstract math | 490 | 916 | 34.9% | 0.796 | 36 | 1,824,726 | OR-Particle-1 |
+| information and coding theory | 457 | 835 | 35.4% | 0.793 | 43 | 1,646,117 | OR-Particle-1 |
+| systems and comptime | 397 | 493 | 44.6% | 0.788 | 24 | 1,468,985 | OR-Particle-1 |
+| probabilistic and bayesian | 384 | 876 | 30.5% | 0.780 | 21 | 1,374,244 | OR-Particle-1 |
+| compilers and languages | 317 | 494 | 39.1% | 0.778 | 21 | 1,345,697 | OR-Particle-1 |
+| generative and creative | 184 | 362 | 33.7% | 0.772 | 12 | 689,426 | OR-Particle-1 |
 | numerics | 146 | 109 | 57.3% | 0.799 | 18 | 422,258 | OR-Particle-1 |
 | algorithms | 120 | 78 | 60.6% | 0.795 | 8 | 366,947 | OR-Particle-1 |
 | data structures | 111 | 57 | 66.1% | 0.800 | 9 | 389,774 | OR-Particle-1 |
@@ -181,8 +181,8 @@ Ranked by **Pass %** then **Mean 12-Mutant Kill Score**, separating stateless an
 | Hindley-Milner Algorithm W type inference with let-polymorphism and occurs check | **DeepSeek-V4.1** | compilers and languages | 26 / 85 | 10,347 | [`8656634a83_ath05.zig`](data/showcase/8656634a83_ath05.zig) |
 | GRPO advantage normalizer and clipped KL objective | **Beam** | ml and neural nets | 27 / 112 | 8,401 | [`73d542a225_ath08.zig`](data/showcase/73d542a225_ath08.zig) |
 | Blossom (Edmonds) maximum matching on general non-bipartite graphs | **Tinsel-Alpha** | symbolic and abstract math | 19 / 98 | 7,547 | [`6e949cdae1_ath02.zig`](data/showcase/6e949cdae1_ath02.zig) |
+| HPACK Header Compression Dynamic Eviction Table Size-Bounded Ring Store | **OR-Tinsel-Alpha** | systems and comptime | 10 / 140 | 7,275 | [`b5e6ad84bf_or01.zig`](data/showcase/b5e6ad84bf_or01.zig) |
 | Contrastive Sigmoid Loss (SigLIP) chunked pairwise logit accumulator | **Inkling-2** | ml and neural nets | 17 / 58 | 7,238 | [`bb4a17f1e2_ath21.zig`](data/showcase/bb4a17f1e2_ath21.zig) |
-| Intrinsic Curiosity Module Forward/Inverse Latent Prediction Bonus Generator | **OR-Tinsel-Alpha** | ml and neural nets | 9 / 92 | 6,803 | [`9484ed3653_or02.zig`](data/showcase/9484ed3653_or02.zig) |
 | Sparse Cholesky Supernodal Up-Looking Symbolic + Numeric Factorization CSR Engine | **GM-Gemini-4-Hydrogen** | tensors and linear algebra | 11 / 39 | 6,515 | [`f3ed887046_or03.zig`](data/showcase/f3ed887046_or03.zig) |
 | Binary decision pattern compiler into switch-cascade decision DAG | **Iceman** | compilers and languages | 11 / 67 | 6,471 | [`5aae222f9f_ath28.zig`](data/showcase/5aae222f9f_ath28.zig) |
 | Bidirectional FM-Index BWT Forward-Backward Search for Error-Tolerant Pattern Matching | **NV-Inkling-2** | information and coding theory | 20 / 72 | 6,412 | [`75a8d40e22_or05.zig`](data/showcase/75a8d40e22_or05.zig) |
