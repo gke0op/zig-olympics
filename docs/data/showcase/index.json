@@ -506,25 +506,25 @@
       "wasm_test": "wasm/tests/21d9f59f7f_or04.wasm"
     },
     {
-      "id": "900c31e21e_or03",
-      "task": "900c31e21e",
-      "title": "Tiny Neural Tensor Compiler & Autograd Engine",
-      "domain": "systems and comptime",
+      "id": "235acb7f4d_or08",
+      "task": "235acb7f4d",
+      "title": "Viola-Jones Integral-Image Summed-Area-Table Box-Filter Haar-Feature",
+      "domain": "generative and creative",
       "house": "GM-Gemini-3.5-Lite",
       "model": "gemini/gemini-3.5-flash-lite",
       "track": "A",
-      "athlete": "Nebula",
-      "date": "2026-11-27",
-      "sha256": "75d344b81ee357c982bbbf0577ddcda7f9c6f0439575ecacfe715dd661e1cadd",
+      "athlete": "Tachyon",
+      "date": "2026-12-08",
+      "sha256": "589de04698b6657e36fced5b5ecbd51ccbe2a6f981227128eb1388ea192e5cfc",
       "mutation": 1,
       "mutants": 12,
       "tests": 7,
-      "asserts": 15,
-      "lines": 285,
-      "tokens": 2602,
-      "zlib_ratio": 0.198,
-      "file": "data/showcase/900c31e21e_or03.zig",
-      "wasm_test": "wasm/tests/900c31e21e_or03.wasm"
+      "asserts": 18,
+      "lines": 310,
+      "tokens": 2706,
+      "zlib_ratio": 0.218,
+      "file": "data/showcase/235acb7f4d_or08.zig",
+      "wasm_test": "wasm/tests/235acb7f4d_or08.wasm"
     }
   ]
 }

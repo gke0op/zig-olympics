@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-08T06:30:03Z",
+  "generated_at": "2026-12-08T12:30:02Z",
   "zig_version": "0.17.0",
-  "elapsed_hours": 427.51,
+  "elapsed_hours": 433.51,
   "totals": {
-    "passes": 5223,
-    "fails": 7423,
+    "passes": 5429,
+    "fails": 7651,
     "cuts": 531,
-    "pass_rate": 41.3,
-    "verified_tokens": 21016551,
-    "mean_mutation": 0.793,
-    "perfect_100": 418,
+    "pass_rate": 41.5,
+    "verified_tokens": 21972058,
+    "mean_mutation": 0.794,
+    "perfect_100": 433,
     "houses_total": 56,
     "houses_passing": 27,
-    "topic_cards": 4290
+    "topic_cards": 4773
   },
   "constructors": [
     {
@@ -39,17 +39,17 @@
       "model": "openrouter/stealth/tinsel-alpha",
       "provider": "openrouter",
       "track": "A",
-      "passes": 1121,
-      "fails": 243,
+      "passes": 1260,
+      "fails": 282,
       "cuts": 0,
-      "pass_rate": 82.2,
+      "pass_rate": 81.7,
       "cut_rate": 0,
       "mean_mutation": 0.805,
-      "perfect_100": 103,
-      "verified_tokens": 6170071,
-      "avg_tok_per_pass": 5504,
+      "perfect_100": 111,
+      "verified_tokens": 6933552,
+      "avg_tok_per_pass": 5503,
       "avg_tests": 9.7,
-      "avg_secs": 236.3
+      "avg_secs": 238.7
     },
     {
       "rank": 3,
@@ -57,17 +57,17 @@
       "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
       "provider": "nvidia",
       "track": "A",
-      "passes": 420,
-      "fails": 2930,
+      "passes": 431,
+      "fails": 2973,
       "cuts": 0,
-      "pass_rate": 12.5,
+      "pass_rate": 12.7,
       "cut_rate": 0,
-      "mean_mutation": 0.787,
+      "mean_mutation": 0.788,
       "perfect_100": 30,
-      "verified_tokens": 1394337,
-      "avg_tok_per_pass": 3320,
-      "avg_tests": 10.4,
-      "avg_secs": 444.8
+      "verified_tokens": 1430151,
+      "avg_tok_per_pass": 3318,
+      "avg_tests": 10.3,
+      "avg_secs": 444.4
     },
     {
       "rank": 4,
@@ -75,20 +75,38 @@
       "model": "gemini/gemini-3.1-flash-lite",
       "provider": "gemini",
       "track": "A",
-      "passes": 376,
-      "fails": 1111,
+      "passes": 398,
+      "fails": 1157,
       "cuts": 0,
-      "pass_rate": 25.3,
+      "pass_rate": 25.6,
       "cut_rate": 0,
-      "mean_mutation": 0.788,
-      "perfect_100": 32,
-      "verified_tokens": 1233778,
-      "avg_tok_per_pass": 3281,
-      "avg_tests": 10.6,
-      "avg_secs": 270.4
+      "mean_mutation": 0.79,
+      "perfect_100": 37,
+      "verified_tokens": 1307825,
+      "avg_tok_per_pass": 3286,
+      "avg_tests": 10.7,
+      "avg_secs": 266.9
     },
     {
       "rank": 5,
+      "house": "GM-Gemini-3.5-Lite",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "track": "A",
+      "passes": 400,
+      "fails": 1193,
+      "cuts": 0,
+      "pass_rate": 25.1,
+      "cut_rate": 0,
+      "mean_mutation": 0.757,
+      "perfect_100": 14,
+      "verified_tokens": 1016710,
+      "avg_tok_per_pass": 2542,
+      "avg_tests": 7.7,
+      "avg_secs": 59.6
+    },
+    {
+      "rank": 6,
       "house": "DeepSeek-V4.1",
       "model": "opencode/deepseek-v4.1-flash-free",
       "provider": "opencode",
@@ -104,24 +122,6 @@
       "avg_tok_per_pass": 6560,
       "avg_tests": 17,
       "avg_secs": 198.9
-    },
-    {
-      "rank": 6,
-      "house": "GM-Gemini-3.5-Lite",
-      "model": "gemini/gemini-3.5-flash-lite",
-      "provider": "gemini",
-      "track": "A",
-      "passes": 369,
-      "fails": 1098,
-      "cuts": 0,
-      "pass_rate": 25.2,
-      "cut_rate": 0,
-      "mean_mutation": 0.755,
-      "perfect_100": 12,
-      "verified_tokens": 944363,
-      "avg_tok_per_pass": 2559,
-      "avg_tests": 7.7,
-      "avg_secs": 61.5
     },
     {
       "rank": 7,
@@ -237,17 +237,17 @@
       "model": "gemini/gemini-3-flash-preview",
       "provider": "gemini",
       "track": "A",
-      "passes": 20,
-      "fails": 66,
+      "passes": 22,
+      "fails": 69,
       "cuts": 0,
-      "pass_rate": 23.3,
+      "pass_rate": 24.2,
       "cut_rate": 0,
       "mean_mutation": 0.752,
       "perfect_100": 3,
-      "verified_tokens": 79649,
-      "avg_tok_per_pass": 3982,
-      "avg_tests": 9.3,
-      "avg_secs": 190
+      "verified_tokens": 87702,
+      "avg_tok_per_pass": 3986,
+      "avg_tests": 9.2,
+      "avg_secs": 189.3
     },
     {
       "rank": 14,
@@ -274,16 +274,16 @@
       "provider": "gemini",
       "track": "A",
       "passes": 15,
-      "fails": 16,
+      "fails": 17,
       "cuts": 0,
-      "pass_rate": 48.4,
+      "pass_rate": 46.9,
       "cut_rate": 0,
       "mean_mutation": 0.784,
       "perfect_100": 2,
       "verified_tokens": 59804,
       "avg_tok_per_pass": 3987,
       "avg_tests": 8.3,
-      "avg_secs": 162.2
+      "avg_secs": 160.6
     },
     {
       "rank": 16,
@@ -309,17 +309,17 @@
       "model": "gemini/gemini-3.6-flash",
       "provider": "gemini",
       "track": "A",
-      "passes": 13,
-      "fails": 15,
+      "passes": 14,
+      "fails": 16,
       "cuts": 0,
-      "pass_rate": 46.4,
+      "pass_rate": 46.7,
       "cut_rate": 0,
-      "mean_mutation": 0.781,
+      "mean_mutation": 0.784,
       "perfect_100": 0,
-      "verified_tokens": 51371,
-      "avg_tok_per_pass": 3952,
-      "avg_tests": 8.5,
-      "avg_secs": 221.1
+      "verified_tokens": 53136,
+      "avg_tok_per_pass": 3795,
+      "avg_tests": 8.4,
+      "avg_secs": 226.5
     },
     {
       "rank": 18,
@@ -1051,17 +1051,17 @@
         "model": "openrouter/stealth/tinsel-alpha",
         "provider": "openrouter",
         "track": "A",
-        "passes": 1121,
-        "fails": 243,
+        "passes": 1260,
+        "fails": 282,
         "cuts": 0,
-        "pass_rate": 82.2,
+        "pass_rate": 81.7,
         "cut_rate": 0,
         "mean_mutation": 0.805,
-        "perfect_100": 103,
-        "verified_tokens": 6170071,
-        "avg_tok_per_pass": 5504,
+        "perfect_100": 111,
+        "verified_tokens": 6933552,
+        "avg_tok_per_pass": 5503,
         "avg_tests": 9.7,
-        "avg_secs": 236.3
+        "avg_secs": 238.7
       },
       {
         "rank": 3,
@@ -1124,16 +1124,16 @@
         "provider": "gemini",
         "track": "A",
         "passes": 15,
-        "fails": 16,
+        "fails": 17,
         "cuts": 0,
-        "pass_rate": 48.4,
+        "pass_rate": 46.9,
         "cut_rate": 0,
         "mean_mutation": 0.784,
         "perfect_100": 2,
         "verified_tokens": 59804,
         "avg_tok_per_pass": 3987,
         "avg_tests": 8.3,
-        "avg_secs": 162.2
+        "avg_secs": 160.6
       },
       {
         "rank": 7,
@@ -1141,17 +1141,17 @@
         "model": "gemini/gemini-3.6-flash",
         "provider": "gemini",
         "track": "A",
-        "passes": 13,
-        "fails": 15,
+        "passes": 14,
+        "fails": 16,
         "cuts": 0,
-        "pass_rate": 46.4,
+        "pass_rate": 46.7,
         "cut_rate": 0,
-        "mean_mutation": 0.781,
+        "mean_mutation": 0.784,
         "perfect_100": 0,
-        "verified_tokens": 51371,
-        "avg_tok_per_pass": 3952,
-        "avg_tests": 8.5,
-        "avg_secs": 221.1
+        "verified_tokens": 53136,
+        "avg_tok_per_pass": 3795,
+        "avg_tests": 8.4,
+        "avg_secs": 226.5
       },
       {
         "rank": 8,
@@ -1213,17 +1213,17 @@
         "model": "gemini/gemini-3.1-flash-lite",
         "provider": "gemini",
         "track": "A",
-        "passes": 376,
-        "fails": 1111,
+        "passes": 398,
+        "fails": 1157,
         "cuts": 0,
-        "pass_rate": 25.3,
+        "pass_rate": 25.6,
         "cut_rate": 0,
-        "mean_mutation": 0.788,
-        "perfect_100": 32,
-        "verified_tokens": 1233778,
-        "avg_tok_per_pass": 3281,
-        "avg_tests": 10.6,
-        "avg_secs": 270.4
+        "mean_mutation": 0.79,
+        "perfect_100": 37,
+        "verified_tokens": 1307825,
+        "avg_tok_per_pass": 3286,
+        "avg_tests": 10.7,
+        "avg_secs": 266.9
       },
       {
         "rank": 12,
@@ -1231,17 +1231,17 @@
         "model": "gemini/gemini-3.5-flash-lite",
         "provider": "gemini",
         "track": "A",
-        "passes": 369,
-        "fails": 1098,
+        "passes": 400,
+        "fails": 1193,
         "cuts": 0,
-        "pass_rate": 25.2,
+        "pass_rate": 25.1,
         "cut_rate": 0,
-        "mean_mutation": 0.755,
-        "perfect_100": 12,
-        "verified_tokens": 944363,
-        "avg_tok_per_pass": 2559,
+        "mean_mutation": 0.757,
+        "perfect_100": 14,
+        "verified_tokens": 1016710,
+        "avg_tok_per_pass": 2542,
         "avg_tests": 7.7,
-        "avg_secs": 61.5
+        "avg_secs": 59.6
       },
       {
         "rank": 13,
@@ -1249,17 +1249,17 @@
         "model": "gemini/gemini-3-flash-preview",
         "provider": "gemini",
         "track": "A",
-        "passes": 20,
-        "fails": 66,
+        "passes": 22,
+        "fails": 69,
         "cuts": 0,
-        "pass_rate": 23.3,
+        "pass_rate": 24.2,
         "cut_rate": 0,
         "mean_mutation": 0.752,
         "perfect_100": 3,
-        "verified_tokens": 79649,
-        "avg_tok_per_pass": 3982,
-        "avg_tests": 9.3,
-        "avg_secs": 190
+        "verified_tokens": 87702,
+        "avg_tok_per_pass": 3986,
+        "avg_tests": 9.2,
+        "avg_secs": 189.3
       },
       {
         "rank": 14,
@@ -1267,17 +1267,17 @@
         "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
         "provider": "nvidia",
         "track": "A",
-        "passes": 420,
-        "fails": 2930,
+        "passes": 431,
+        "fails": 2973,
         "cuts": 0,
-        "pass_rate": 12.5,
+        "pass_rate": 12.7,
         "cut_rate": 0,
-        "mean_mutation": 0.787,
+        "mean_mutation": 0.788,
         "perfect_100": 30,
-        "verified_tokens": 1394337,
-        "avg_tok_per_pass": 3320,
-        "avg_tests": 10.4,
-        "avg_secs": 444.8
+        "verified_tokens": 1430151,
+        "avg_tok_per_pass": 3318,
+        "avg_tests": 10.3,
+        "avg_secs": 444.4
       },
       {
         "rank": 15,
@@ -1736,12 +1736,12 @@
   "domains": [
     {
       "domain": "ml and neural nets",
-      "passes": 779,
-      "fails": 886,
-      "pass_rate": 46.8,
-      "mean_mutation": 0.791,
-      "verified_tokens": 3063410,
-      "perfect_100": 69,
+      "passes": 812,
+      "fails": 907,
+      "pass_rate": 47.2,
+      "mean_mutation": 0.792,
+      "verified_tokens": 3211799,
+      "perfect_100": 73,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -1754,35 +1754,35 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 183,
-          "fails": 21,
-          "pass_rate": 89.7,
-          "mean_mutation": 0.801,
-          "tokens": 1011228
-        },
-        {
-          "house": "NV-Direct-Super-120B",
-          "passes": 86,
-          "fails": 416,
-          "pass_rate": 17.1,
-          "mean_mutation": 0.773,
-          "tokens": 284579
+          "passes": 205,
+          "fails": 23,
+          "pass_rate": 89.9,
+          "mean_mutation": 0.803,
+          "tokens": 1131265
         },
         {
           "house": "GM-Gemini-3.1-Lite",
-          "passes": 85,
-          "fails": 172,
+          "passes": 90,
+          "fails": 182,
           "pass_rate": 33.1,
-          "mean_mutation": 0.805,
-          "tokens": 270072
+          "mean_mutation": 0.81,
+          "tokens": 285923
+        },
+        {
+          "house": "NV-Direct-Super-120B",
+          "passes": 88,
+          "fails": 419,
+          "pass_rate": 17.4,
+          "mean_mutation": 0.773,
+          "tokens": 289273
         },
         {
           "house": "GM-Gemini-3.5-Lite",
-          "passes": 51,
-          "fails": 90,
-          "pass_rate": 36.2,
+          "passes": 55,
+          "fails": 96,
+          "pass_rate": 36.4,
           "mean_mutation": 0.734,
-          "tokens": 135586
+          "tokens": 143393
         },
         {
           "house": "NV-Inkling-2",
@@ -1980,12 +1980,12 @@
     },
     {
       "domain": "tensors and linear algebra",
-      "passes": 726,
-      "fails": 1376,
-      "pass_rate": 34.5,
-      "mean_mutation": 0.795,
-      "verified_tokens": 2922684,
-      "perfect_100": 57,
+      "passes": 763,
+      "fails": 1413,
+      "pass_rate": 35.1,
+      "mean_mutation": 0.796,
+      "verified_tokens": 3081776,
+      "perfect_100": 60,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -1998,35 +1998,35 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 132,
-          "fails": 34,
-          "pass_rate": 79.5,
-          "mean_mutation": 0.798,
-          "tokens": 682336
+          "passes": 154,
+          "fails": 38,
+          "pass_rate": 80.2,
+          "mean_mutation": 0.799,
+          "tokens": 794775
         },
         {
           "house": "GM-Gemini-3.1-Lite",
-          "passes": 100,
-          "fails": 256,
-          "pass_rate": 28.1,
-          "mean_mutation": 0.772,
-          "tokens": 318860
+          "passes": 107,
+          "fails": 269,
+          "pass_rate": 28.5,
+          "mean_mutation": 0.774,
+          "tokens": 345177
         },
         {
           "house": "NV-Direct-Super-120B",
-          "passes": 97,
-          "fails": 696,
-          "pass_rate": 12.2,
-          "mean_mutation": 0.784,
-          "tokens": 348460
+          "passes": 100,
+          "fails": 702,
+          "pass_rate": 12.5,
+          "mean_mutation": 0.787,
+          "tokens": 360039
         },
         {
           "house": "GM-Gemini-3.5-Lite",
-          "passes": 52,
-          "fails": 151,
-          "pass_rate": 25.6,
-          "mean_mutation": 0.772,
-          "tokens": 143442
+          "passes": 56,
+          "fails": 165,
+          "pass_rate": 25.3,
+          "mean_mutation": 0.775,
+          "tokens": 150434
         },
         {
           "house": "NV-Inkling-2",
@@ -2157,17 +2157,17 @@
           "tokens": 3765
         },
         {
+          "house": "GM-Gemini-3.6-Flash",
+          "passes": 1,
+          "fails": 3,
+          "pass_rate": 25,
+          "mean_mutation": 0.83,
+          "tokens": 1765
+        },
+        {
           "house": "GM-Gemini-3-Flash",
           "passes": 0,
           "fails": 1,
-          "pass_rate": 0,
-          "mean_mutation": 0,
-          "tokens": 0
-        },
-        {
-          "house": "GM-Gemini-3.6-Flash",
-          "passes": 0,
-          "fails": 3,
           "pass_rate": 0,
           "mean_mutation": 0,
           "tokens": 0
@@ -2264,12 +2264,12 @@
     },
     {
       "domain": "symbolic and abstract math",
-      "passes": 712,
-      "fails": 1082,
-      "pass_rate": 39.7,
+      "passes": 746,
+      "fails": 1117,
+      "pass_rate": 40,
       "mean_mutation": 0.8,
-      "verified_tokens": 2929296,
-      "perfect_100": 56,
+      "verified_tokens": 3076489,
+      "perfect_100": 57,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -2282,19 +2282,27 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 189,
-          "fails": 33,
-          "pass_rate": 85.1,
-          "mean_mutation": 0.807,
-          "tokens": 981195
+          "passes": 209,
+          "fails": 38,
+          "pass_rate": 84.6,
+          "mean_mutation": 0.806,
+          "tokens": 1090777
         },
         {
           "house": "NV-Direct-Super-120B",
-          "passes": 85,
-          "fails": 456,
-          "pass_rate": 15.7,
+          "passes": 88,
+          "fails": 465,
+          "pass_rate": 15.9,
           "mean_mutation": 0.814,
-          "tokens": 276994
+          "tokens": 287345
+        },
+        {
+          "house": "GM-Gemini-3.5-Lite",
+          "passes": 48,
+          "fails": 176,
+          "pass_rate": 21.4,
+          "mean_mutation": 0.751,
+          "tokens": 114472
         },
         {
           "house": "NV-Inkling-2",
@@ -2303,14 +2311,6 @@
           "pass_rate": 70.3,
           "mean_mutation": 0.777,
           "tokens": 150043
-        },
-        {
-          "house": "GM-Gemini-3.5-Lite",
-          "passes": 41,
-          "fails": 160,
-          "pass_rate": 20.4,
-          "mean_mutation": 0.748,
-          "tokens": 99671
         },
         {
           "house": "DeepSeek-V4.1",
@@ -2322,11 +2322,11 @@
         },
         {
           "house": "GM-Gemini-3.1-Lite",
-          "passes": 27,
-          "fails": 85,
-          "pass_rate": 24.1,
-          "mean_mutation": 0.782,
-          "tokens": 83677
+          "passes": 31,
+          "fails": 89,
+          "pass_rate": 25.8,
+          "mean_mutation": 0.789,
+          "tokens": 96136
         },
         {
           "house": "Tinsel-Alpha",
@@ -2443,8 +2443,8 @@
         {
           "house": "GM-Gemini-3-Flash",
           "passes": 1,
-          "fails": 9,
-          "pass_rate": 10,
+          "fails": 10,
+          "pass_rate": 9.1,
           "mean_mutation": 0.67,
           "tokens": 4987
         },
@@ -2508,12 +2508,12 @@
     },
     {
       "domain": "information and coding theory",
-      "passes": 646,
-      "fails": 987,
-      "pass_rate": 39.6,
-      "mean_mutation": 0.799,
-      "verified_tokens": 2579968,
-      "perfect_100": 65,
+      "passes": 661,
+      "fails": 1017,
+      "pass_rate": 39.4,
+      "mean_mutation": 0.801,
+      "verified_tokens": 2648402,
+      "perfect_100": 66,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -2526,17 +2526,17 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 181,
-          "fails": 27,
-          "pass_rate": 87,
-          "mean_mutation": 0.819,
-          "tokens": 948929
+          "passes": 193,
+          "fails": 33,
+          "pass_rate": 85.4,
+          "mean_mutation": 0.82,
+          "tokens": 1007849
         },
         {
           "house": "GM-Gemini-3.5-Lite",
           "passes": 56,
-          "fails": 159,
-          "pass_rate": 26,
+          "fails": 177,
+          "pass_rate": 24,
           "mean_mutation": 0.757,
           "tokens": 135662
         },
@@ -2551,7 +2551,7 @@
         {
           "house": "NV-Direct-Super-120B",
           "passes": 39,
-          "fails": 402,
+          "fails": 406,
           "pass_rate": 8.8,
           "mean_mutation": 0.774,
           "tokens": 121410
@@ -2566,11 +2566,11 @@
         },
         {
           "house": "GM-Gemini-3.1-Lite",
-          "passes": 24,
-          "fails": 99,
-          "pass_rate": 19.5,
-          "mean_mutation": 0.749,
-          "tokens": 77160
+          "passes": 27,
+          "fails": 101,
+          "pass_rate": 21.1,
+          "mean_mutation": 0.764,
+          "tokens": 86674
         },
         {
           "house": "Iceman",
@@ -2768,12 +2768,12 @@
     },
     {
       "domain": "systems and comptime",
-      "passes": 560,
-      "fails": 580,
-      "pass_rate": 49.1,
+      "passes": 583,
+      "fails": 599,
+      "pass_rate": 49.3,
       "mean_mutation": 0.792,
-      "verified_tokens": 2450937,
-      "perfect_100": 36,
+      "verified_tokens": 2580944,
+      "perfect_100": 37,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -2786,27 +2786,27 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 149,
-          "fails": 34,
+          "passes": 166,
+          "fails": 38,
           "pass_rate": 81.4,
-          "mean_mutation": 0.804,
-          "tokens": 931313
+          "mean_mutation": 0.805,
+          "tokens": 1044473
         },
         {
           "house": "GM-Gemini-3.5-Lite",
-          "passes": 70,
-          "fails": 146,
-          "pass_rate": 32.4,
-          "mean_mutation": 0.769,
-          "tokens": 168921
+          "passes": 75,
+          "fails": 156,
+          "pass_rate": 32.5,
+          "mean_mutation": 0.77,
+          "tokens": 181896
         },
         {
           "house": "GM-Gemini-3.1-Lite",
-          "passes": 30,
-          "fails": 91,
-          "pass_rate": 24.8,
-          "mean_mutation": 0.789,
-          "tokens": 105964
+          "passes": 31,
+          "fails": 93,
+          "pass_rate": 25,
+          "mean_mutation": 0.788,
+          "tokens": 109836
         },
         {
           "house": "NV-Inkling-2",
@@ -2827,8 +2827,8 @@
         {
           "house": "NV-Direct-Super-120B",
           "passes": 15,
-          "fails": 151,
-          "pass_rate": 9,
+          "fails": 154,
+          "pass_rate": 8.9,
           "mean_mutation": 0.771,
           "tokens": 46726
         },
@@ -2988,12 +2988,12 @@
     },
     {
       "domain": "probabilistic and bayesian",
-      "passes": 510,
-      "fails": 1039,
-      "pass_rate": 32.9,
+      "passes": 535,
+      "fails": 1079,
+      "pass_rate": 33.1,
       "mean_mutation": 0.782,
-      "verified_tokens": 1983898,
-      "perfect_100": 33,
+      "verified_tokens": 2093338,
+      "perfect_100": 34,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -3006,27 +3006,27 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 108,
-          "fails": 34,
-          "pass_rate": 76.1,
-          "mean_mutation": 0.794,
-          "tokens": 595060
+          "passes": 125,
+          "fails": 42,
+          "pass_rate": 74.9,
+          "mean_mutation": 0.797,
+          "tokens": 679184
         },
         {
           "house": "NV-Direct-Super-120B",
-          "passes": 58,
-          "fails": 453,
-          "pass_rate": 11.4,
-          "mean_mutation": 0.798,
-          "tokens": 187145
+          "passes": 60,
+          "fails": 461,
+          "pass_rate": 11.5,
+          "mean_mutation": 0.794,
+          "tokens": 192625
         },
         {
           "house": "GM-Gemini-3.1-Lite",
-          "passes": 45,
-          "fails": 149,
-          "pass_rate": 23.2,
-          "mean_mutation": 0.795,
-          "tokens": 158439
+          "passes": 47,
+          "fails": 154,
+          "pass_rate": 23.4,
+          "mean_mutation": 0.793,
+          "tokens": 164473
         },
         {
           "house": "NV-Inkling-2",
@@ -3038,11 +3038,11 @@
         },
         {
           "house": "GM-Gemini-3.5-Lite",
-          "passes": 41,
-          "fails": 172,
-          "pass_rate": 19.2,
-          "mean_mutation": 0.723,
-          "tokens": 108535
+          "passes": 43,
+          "fails": 187,
+          "pass_rate": 18.7,
+          "mean_mutation": 0.73,
+          "tokens": 114284
         },
         {
           "house": "DeepSeek-V4.1",
@@ -3059,6 +3059,14 @@
           "pass_rate": 25,
           "mean_mutation": 0.752,
           "tokens": 26901
+        },
+        {
+          "house": "GM-Gemini-3-Flash",
+          "passes": 2,
+          "fails": 4,
+          "pass_rate": 33.3,
+          "mean_mutation": 0.75,
+          "tokens": 8053
         },
         {
           "house": "NV-Step-5-Preview",
@@ -3101,7 +3109,7 @@
           "tokens": 3600
         },
         {
-          "house": "GM-Gemini-3-Flash",
+          "house": "GM-Gemini-3.5-Flash",
           "passes": 0,
           "fails": 2,
           "pass_rate": 0,
@@ -3109,7 +3117,7 @@
           "tokens": 0
         },
         {
-          "house": "GM-Gemini-3.5-Flash",
+          "house": "GM-Gemini-3.6-Flash",
           "passes": 0,
           "fails": 1,
           "pass_rate": 0,
@@ -3192,12 +3200,12 @@
     },
     {
       "domain": "compilers and languages",
-      "passes": 440,
-      "fails": 586,
-      "pass_rate": 42.9,
-      "mean_mutation": 0.786,
-      "verified_tokens": 2074315,
-      "perfect_100": 30,
+      "passes": 454,
+      "fails": 618,
+      "pass_rate": 42.4,
+      "mean_mutation": 0.785,
+      "verified_tokens": 2132197,
+      "perfect_100": 32,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -3210,19 +3218,19 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 106,
-          "fails": 31,
-          "pass_rate": 77.4,
-          "mean_mutation": 0.805,
-          "tokens": 628346
+          "passes": 113,
+          "fails": 37,
+          "pass_rate": 75.3,
+          "mean_mutation": 0.803,
+          "tokens": 667532
         },
         {
           "house": "GM-Gemini-3.5-Lite",
-          "passes": 31,
-          "fails": 113,
-          "pass_rate": 21.5,
-          "mean_mutation": 0.77,
-          "tokens": 86621
+          "passes": 38,
+          "fails": 127,
+          "pass_rate": 23,
+          "mean_mutation": 0.767,
+          "tokens": 105317
         },
         {
           "house": "DeepSeek-V4.1",
@@ -3243,8 +3251,8 @@
         {
           "house": "NV-Direct-Super-120B",
           "passes": 13,
-          "fails": 208,
-          "pass_rate": 5.9,
+          "fails": 213,
+          "pass_rate": 5.8,
           "mean_mutation": 0.764,
           "tokens": 45063
         },
@@ -3259,8 +3267,8 @@
         {
           "house": "GM-Gemini-3.1-Lite",
           "passes": 9,
-          "fails": 48,
-          "pass_rate": 15.8,
+          "fails": 55,
+          "pass_rate": 14.1,
           "mean_mutation": 0.781,
           "tokens": 31494
         },
@@ -3388,12 +3396,12 @@
     },
     {
       "domain": "generative and creative",
-      "passes": 264,
-      "fails": 431,
-      "pass_rate": 38,
-      "mean_mutation": 0.781,
-      "verified_tokens": 1096211,
-      "perfect_100": 18,
+      "passes": 289,
+      "fails": 444,
+      "pass_rate": 39.4,
+      "mean_mutation": 0.783,
+      "verified_tokens": 1231281,
+      "perfect_100": 20,
       "top_house": "OR-Particle-1",
       "by_house": [
         {
@@ -3406,19 +3414,19 @@
         },
         {
           "house": "OR-Tinsel-Alpha",
-          "passes": 72,
-          "fails": 29,
-          "pass_rate": 71.3,
-          "mean_mutation": 0.802,
-          "tokens": 386965
+          "passes": 94,
+          "fails": 33,
+          "pass_rate": 74,
+          "mean_mutation": 0.801,
+          "tokens": 512998
         },
         {
           "house": "NV-Direct-Super-120B",
-          "passes": 24,
-          "fails": 135,
-          "pass_rate": 15.1,
-          "mean_mutation": 0.768,
-          "tokens": 73830
+          "passes": 25,
+          "fails": 139,
+          "pass_rate": 15.2,
+          "mean_mutation": 0.774,
+          "tokens": 77540
         },
         {
           "house": "NV-Inkling-2",
@@ -3430,11 +3438,11 @@
         },
         {
           "house": "GM-Gemini-3.5-Lite",
-          "passes": 11,
-          "fails": 61,
-          "pass_rate": 15.3,
-          "mean_mutation": 0.747,
-          "tokens": 31167
+          "passes": 13,
+          "fails": 63,
+          "pass_rate": 17.1,
+          "mean_mutation": 0.767,
+          "tokens": 36494
         },
         {
           "house": "OR-Flint-1.0",
@@ -3447,8 +3455,8 @@
         {
           "house": "GM-Gemini-3.1-Lite",
           "passes": 6,
-          "fails": 23,
-          "pass_rate": 20.7,
+          "fails": 26,
+          "pass_rate": 18.8,
           "mean_mutation": 0.748,
           "tokens": 21329
         },
@@ -4575,6 +4583,26 @@
       ]
     },
     {
+      "domain": "ml and linear algebra",
+      "passes": 0,
+      "fails": 1,
+      "pass_rate": 0,
+      "mean_mutation": 0,
+      "verified_tokens": 0,
+      "perfect_100": 0,
+      "top_house": "NV-Direct-Super-120B",
+      "by_house": [
+        {
+          "house": "NV-Direct-Super-120B",
+          "passes": 0,
+          "fails": 1,
+          "pass_rate": 0,
+          "mean_mutation": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    {
       "domain": "ml and robotics",
       "passes": 0,
       "fails": 1,
@@ -4849,80 +4877,80 @@
       "name": "Pulsar",
       "id": "or02",
       "house": "OR-Particle-1",
-      "passes": 1050,
-      "fails": 1683,
+      "passes": 1065,
+      "fails": 1713,
       "cuts": 0,
-      "verified_tokens": 3905940
+      "verified_tokens": 3962803
     },
     {
       "rank": 2,
       "name": "Orion",
       "id": "or01",
       "house": "OR-Particle-1",
-      "passes": 1046,
-      "fails": 1749,
+      "passes": 1069,
+      "fails": 1794,
       "cuts": 1,
-      "verified_tokens": 3813377
+      "verified_tokens": 3916258
     },
     {
       "rank": 3,
       "name": "Quasar",
       "id": "or03",
       "house": "OR-Particle-1",
-      "passes": 1011,
-      "fails": 1503,
+      "passes": 1026,
+      "fails": 1539,
       "cuts": 1,
-      "verified_tokens": 3693858
+      "verified_tokens": 3748521
     },
     {
       "rank": 4,
       "name": "Supernova",
       "id": "or04",
-      "house": "OR-Particle-1",
-      "passes": 624,
-      "fails": 999,
+      "house": "OR-Tinsel-Alpha",
+      "passes": 646,
+      "fails": 1027,
       "cuts": 2,
-      "verified_tokens": 2430429
+      "verified_tokens": 2547259
     },
     {
       "rank": 5,
       "name": "Nebula",
       "id": "or05",
       "house": "OR-Tinsel-Alpha",
-      "passes": 527,
-      "fails": 695,
+      "passes": 553,
+      "fails": 729,
       "cuts": 1,
-      "verified_tokens": 2069207
+      "verified_tokens": 2166421
     },
     {
       "rank": 6,
       "name": "Magnetar",
       "id": "or06",
       "house": "OR-Tinsel-Alpha",
-      "passes": 311,
-      "fails": 410,
+      "passes": 358,
+      "fails": 431,
       "cuts": 0,
-      "verified_tokens": 1411387
+      "verified_tokens": 1632244
     },
     {
       "rank": 7,
       "name": "Tachyon",
       "id": "or08",
       "house": "OR-Tinsel-Alpha",
-      "passes": 178,
-      "fails": 159,
+      "passes": 213,
+      "fails": 172,
       "cuts": 0,
-      "verified_tokens": 855420
+      "verified_tokens": 1047950
     },
     {
       "rank": 8,
       "name": "Photon",
       "id": "or07",
       "house": "OR-Tinsel-Alpha",
-      "passes": 125,
-      "fails": 160,
+      "passes": 148,
+      "fails": 181,
       "cuts": 0,
-      "verified_tokens": 549963
+      "verified_tokens": 663632
     },
     {
       "rank": 9,
@@ -5348,7 +5376,7 @@
   "dataset": {
     "name": "ingot-zig-olympics",
     "huggingface_repo": "ego0op/ingot-zig-olympics",
-    "ingots_count": 5223,
-    "verdicts_count": 13228
+    "ingots_count": 5429,
+    "verdicts_count": 13662
   }
 }
