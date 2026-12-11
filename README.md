@@ -228,6 +228,10 @@ zig build test
 # Sync a read-only tournament snapshot, compile WASM tests, package dataset & audit leaks
 zig build sync -- --source /path/to/tournament
 
+# Import Hellanodikai-verified batches (tiers/tier_{S,A,B}.jsonl) into the Arena's living
+# Verified Corpus: full totals for every module, a bounded readable window of source on the page
+zig build corpus -- --verified /path/to/judged-batch [--verified /path/to/next-batch ...]
+
 # Launch the local GitHub Pages Arena + WASM test runner preview server
 zig build serve
 ```

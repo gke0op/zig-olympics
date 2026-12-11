@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-12-11T22:51:15Z",
+  "token_estimate": "bytes / 4 (same estimate the judge reports)",
+  "totals": {
+    "modules": 18,
+    "approx_tokens": 114790,
+    "bytes": 459163,
+    "S": 14,
+    "A": 3,
+    "B": 1,
+    "mean_kill": 0.954
+  },
+  "duplicates_skipped": 0,
+  "malformed_rows": 0,
+  "withheld_from_site": 0,
+  "site_window": {
+    "modules": 18,
+    "bytes": 459163,
+    "shards": 1,
+    "max_modules": 3000,
+    "max_bytes": 50331648
+  },
+  "houses": [
+    {
+      "house": "DeepSeek-V4.1",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "modules": 2,
+      "approx_tokens": 21314,
+      "bytes": 85257,
+      "S": 2,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "OR-Tinsel-Alpha",
+      "model": "openrouter/stealth/tinsel-alpha",
+      "modules": 2,
+      "approx_tokens": 26319,
+      "bytes": 105278,
+      "S": 1,
+      "A": 1,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "Tinsel-Alpha",
+      "model": "opencode/tinsel-alpha-free",
+      "modules": 1,
+      "approx_tokens": 9932,
+      "bytes": 39728,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "Inkling-2",
+      "model": "opencode/inkling-2-small-free",
+      "modules": 1,
+      "approx_tokens": 5916,
+      "bytes": 23667,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 0.917
+    },
+    {
+      "house": "Iceman",
+      "model": "opencode/iceman-free",
+      "modules": 1,
+      "approx_tokens": 5290,
+      "bytes": 21161,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "SubQ-Savant-1.4",
+      "model": "opencode/subq-savant-1.4-free",
+      "modules": 1,
+      "approx_tokens": 5236,
+      "bytes": 20946,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 0.917
+    },
+    {
+      "house": "Beam",
+      "model": "opencode/beam-free",
+      "modules": 1,
+      "approx_tokens": 4754,
+      "bytes": 19016,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 0.917
+    },
+    {
+      "house": "OR-Particle-1",
+      "model": "openrouter/particle-ai/particle-1:free",
+      "modules": 2,
+      "approx_tokens": 9375,
+      "bytes": 37500,
+      "S": 2,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "OR-Flint-1.0",
+      "model": "openrouter/recursive/flint-v1.0:free",
+      "modules": 1,
+      "approx_tokens": 4314,
+      "bytes": 17259,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "NV-Direct-Super-120B",
+      "model": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "modules": 1,
+      "approx_tokens": 3335,
+      "bytes": 13341,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "GM-Gemini-3-Flash",
+      "model": "gemini/gemini-3-flash-preview",
+      "modules": 1,
+      "approx_tokens": 3185,
+      "bytes": 12743,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "NV-Step-5-Preview",
+      "model": "nvidia/stepfun-ai/step-5-preview",
+      "modules": 1,
+      "approx_tokens": 3018,
+      "bytes": 12075,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "NV-Inkling-2",
+      "model": "nvidia/thinkingmachines/inkling-2-small",
+      "modules": 1,
+      "approx_tokens": 5241,
+      "bytes": 20966,
+      "S": 0,
+      "A": 1,
+      "B": 0,
+      "mean_kill": 0.75
+    },
+    {
+      "house": "NV-Nemotron-550B",
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "modules": 1,
+      "approx_tokens": 2230,
+      "bytes": 8923,
+      "S": 0,
+      "A": 1,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "house": "GM-Gemini-4-Hydrogen",
+      "model": "gemini/gemini-4-hydrogen",
+      "modules": 1,
+      "approx_tokens": 5325,
+      "bytes": 21303,
+      "S": 0,
+      "A": 0,
+      "B": 1,
+      "mean_kill": 0.667
+    }
+  ],
+  "batches": [
+    {
+      "batch": "b-preview-showcase25",
+      "modules": 18,
+      "approx_tokens": 114790,
+      "bytes": 459163,
+      "S": 14,
+      "A": 3,
+      "B": 1,
+      "mean_kill": 0.954
+    }
+  ],
+  "athletes_total": 12,
+  "athletes": [
+    {
+      "athlete": "Magnetar",
+      "modules": 4,
+      "approx_tokens": 23305,
+      "bytes": 93221,
+      "S": 3,
+      "A": 1,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Pulsar",
+      "modules": 4,
+      "approx_tokens": 16708,
+      "bytes": 66834,
+      "S": 4,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Ashford",
+      "modules": 1,
+      "approx_tokens": 5236,
+      "bytes": 20946,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 0.917
+    },
+    {
+      "athlete": "Blazar",
+      "modules": 1,
+      "approx_tokens": 11766,
+      "bytes": 47064,
+      "S": 0,
+      "A": 1,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Bramblecroft",
+      "modules": 1,
+      "approx_tokens": 9932,
+      "bytes": 39728,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Ironwood",
+      "modules": 1,
+      "approx_tokens": 12855,
+      "bytes": 51421,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Kestrel",
+      "modules": 1,
+      "approx_tokens": 4754,
+      "bytes": 19016,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 0.917
+    },
+    {
+      "athlete": "Nebula",
+      "modules": 1,
+      "approx_tokens": 5325,
+      "bytes": 21303,
+      "S": 0,
+      "A": 0,
+      "B": 1,
+      "mean_kill": 0.667
+    },
+    {
+      "athlete": "Onyx",
+      "modules": 1,
+      "approx_tokens": 5290,
+      "bytes": 21161,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Quillhaven",
+      "modules": 1,
+      "approx_tokens": 8459,
+      "bytes": 33836,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 1
+    },
+    {
+      "athlete": "Supernova",
+      "modules": 1,
+      "approx_tokens": 5241,
+      "bytes": 20966,
+      "S": 0,
+      "A": 1,
+      "B": 0,
+      "mean_kill": 0.75
+    },
+    {
+      "athlete": "Talon",
+      "modules": 1,
+      "approx_tokens": 5916,
+      "bytes": 23667,
+      "S": 1,
+      "A": 0,
+      "B": 0,
+      "mean_kill": 0.917
+    }
+  ]
+}

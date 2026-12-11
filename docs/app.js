@@ -4,6 +4,7 @@
  */
 
 import { ArgusExhibitHost, runShowcaseWasmTest } from './wasm_arena.js';
+import { initCorpus } from './corpus.js';
 
 /* ==========================================================================
    STATE
@@ -2492,6 +2493,7 @@ async function bootstrap() {
 
   renderBroadcastList();
   renderDatasetSection();
+  initCorpus({ escapeHtml, fmtInt, fmtCompact, fmtTimestamp, fetchJsonSafe, copyText, renderZigCodeHtml });
 
   // Process any initial #showcase:<id> deep-link
   handleDeepLinkHash();

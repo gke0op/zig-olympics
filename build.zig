@@ -74,6 +74,16 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(autopublish_exe);
 
+    const corpus_exe = b.addExecutable(.{
+        .name = "corpus_site",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/corpus_site.zig"),
+            .target = target,
+            .optimize = optimize,
+        }),
+    });
+    b.installArtifact(corpus_exe);
+
     // Step: `zig build sync -- --source <olympics_dir>`
     const sync_step = b.step("sync", "Import read-only tournament telemetry, sanitize, compile WASM tests, and update README/data/docs/dataset");
     const run_sync = b.addRunArtifact(sync_exe);
@@ -89,6 +99,12 @@ pub fn build(b: *std.Build) void {
     run_autopublish.addArg(b.graph.zig_exe);
     run_autopublish.addPassthruArgs();
     autopublish_step.dependOn(&run_autopublish.step);
+
+    // Step: `zig build corpus -- --verified <batch_dir> [--verified <batch_dir> ...]`
+    const corpus_step = b.step("corpus", "Import Hellanodikai verified batches into the Arena's living Verified Corpus (docs/data/corpus/)");
+    const run_corpus = b.addRunArtifact(corpus_exe);
+    run_corpus.addPassthruArgs();
+    corpus_step.dependOn(&run_corpus.step);
 
     // Step: `zig build serve -- [--port 8080] [--dir docs]`
     const serve_step = b.step("serve", "Serve the local GitHub Pages Live Arena (docs/) using pure Zig 0.17.0");
@@ -131,6 +147,7 @@ pub fn build(b: *std.Build) void {
         "src/serve.zig",
         "src/sync_site.zig",
         "src/autopublish.zig",
+        "src/corpus_site.zig",
     };
     for (test_sources) |src| {
         const t = b.addTest(.{
