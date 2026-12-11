@@ -12,9 +12,13 @@
 //! The full corpus is far larger than a Pages site may hold, so only a bounded window of sources
 //! ships (`--max-modules`, `--max-bytes`): tier S first, then A, then B, round-robin across houses
 //! so every house is represented, best mutant-kill first. Totals always count everything.
-//! Input batch directories are only read, never written.
+//! Input batch directories are only read, never written. Tier files the judge uploaded gzipped
+//! (`tier_S.jsonl.gz`) and/or split by `scripts/chunk.sh` (`<file>.part.aa`.. + `<file>.parts.sha256`)
+//! are checked against that manifest and unpacked into `.zig-cache/corpus-unpack/`, then removed.
 //!
-//! usage: corpus_site --verified <batch_dir> [--verified <batch_dir> ...] [--repo <dir>]
+//! usage: corpus_site --verified <batch_dir> [--verified <batch_dir> ...] [--verified-root <dir>] [--repo <dir>]
+//! (`--verified-root` imports every batch directory directly under <dir>, sorted by name, so the
+//! whole history is re-counted on each run; totals cover only the batches given.)
 //!                    [--max-modules 3000] [--max-bytes 50331648] [--shard-modules 100]
 
 const std = @import("std");
@@ -73,6 +77,8 @@ const Named = struct {
     name: []const u8,
     model: []const u8 = "",
     zig: []const u8 = "",
+    /// Batches only: the judge's `mutant_style` ("boundary" or "negate"), which sets the kill bar.
+    style: []const u8 = "",
     agg: Agg = .{},
 };
 
@@ -86,6 +92,7 @@ const Ctx = struct {
     batches: std.ArrayList(Named) = .empty,
     athletes: std.StringHashMapUnmanaged(Agg) = .empty,
     files: std.ArrayList([]const u8) = .empty,
+    temp_files: std.ArrayList([]const u8) = .empty,
     cands: std.ArrayList(Cand) = .empty,
     total: Agg = .{},
     dup: u64 = 0,
@@ -382,6 +389,10 @@ fn writeManifest(ctx: *Ctx, out_dir: []const u8, generated_at: []const u8, windo
         try jw.beginObject();
         try jw.objectField("batch");
         try jw.write(b.name);
+        if (b.style.len > 0) {
+            try jw.objectField("mutant_style");
+            try jw.write(b.style);
+        }
         try writeAgg(&jw, b.agg);
         try jw.endObject();
     }
@@ -571,6 +582,171 @@ const Config = struct {
     shard_modules: usize = 100,
 };
 
+fn fileExists(io: Io, path: []const u8) bool {
+    var f = Io.Dir.cwd().openFile(io, path, .{}) catch return false;
+    f.close(io);
+    return true;
+}
+
+fn fileSha256Hex(io: Io, path: []const u8, buf: []u8) ![64]u8 {
+    var f = try Io.Dir.cwd().openFile(io, path, .{});
+    defer f.close(io);
+    var fr = f.reader(io, &.{});
+    var h = std.crypto.hash.sha2.Sha256.init(.{});
+    while (true) {
+        const n = try fr.interface.readSliceShort(buf);
+        h.update(buf[0..n]);
+        if (n < buf.len) break;
+    }
+    return std.fmt.bytesToHex(h.finalResult(), .lower);
+}
+
+fn lessStr(_: void, a: []const u8, b: []const u8) bool {
+    return std.mem.lessThan(u8, a, b);
+}
+
+/// One `sha256sum` line of a chunk.sh manifest: `<64 hex>  <name>` or `<64 hex>  <name>  #whole`.
+const ManLine = struct { hex: []const u8, name: []const u8, whole: bool };
+
+fn parseManLine(line: []const u8) ?ManLine {
+    const t = std.mem.trim(u8, line, " \t\r");
+    if (t.len < 66) return null;
+    const hex = t[0..64];
+    for (hex) |c| if (!std.ascii.isHex(c)) return null;
+    var it = std.mem.tokenizeAny(u8, t[64..], " \t*");
+    const name = it.next() orelse return null;
+    const whole = if (it.next()) |tag| std.mem.eql(u8, tag, "#whole") else false;
+    return .{ .hex = hex, .name = name, .whole = whole };
+}
+
+/// Rebuilds `<name>` from its chunk.sh parts in `src_dir` into `dest`. When `<name>.parts.sha256`
+/// exists every part and the joined whole must match it (a missing or truncated part fails the run
+/// rather than silently shrinking the corpus). Returns false when there are no parts.
+fn joinParts(ctx: *Ctx, src_dir: []const u8, name: []const u8, dest: []const u8) !bool {
+    var parts: std.ArrayList([]const u8) = .empty;
+    {
+        var d = Io.Dir.cwd().openDir(ctx.io, src_dir, .{ .iterate = true }) catch return false;
+        defer d.close(ctx.io);
+        var it = d.iterate();
+        while (try it.next(ctx.io)) |e| {
+            if (e.name.len == name.len + 8 and std.mem.startsWith(u8, e.name, name) and
+                std.mem.eql(u8, e.name[name.len..][0..6], ".part."))
+                try parts.append(ctx.arena, try ctx.arena.dupe(u8, e.name));
+        }
+    }
+    if (parts.items.len == 0) return false;
+    std.mem.sort([]const u8, parts.items, {}, lessStr);
+
+    const hbuf = try ctx.gpa.alloc(u8, 1 << 20);
+    defer ctx.gpa.free(hbuf);
+    const man_path = try std.fmt.allocPrint(ctx.arena, "{s}/{s}.parts.sha256", .{ src_dir, name });
+    var whole_hex: ?[]const u8 = null;
+    if (Io.Dir.cwd().readFileAlloc(ctx.io, man_path, ctx.arena, .limited(1 << 20))) |man| {
+        var listed: usize = 0;
+        var lines = std.mem.splitScalar(u8, man, '\n');
+        while (lines.next()) |line| {
+            const ml = parseManLine(line) orelse continue;
+            if (ml.whole) {
+                whole_hex = ml.hex;
+                continue;
+            }
+            listed += 1;
+            const pp = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ src_dir, ml.name });
+            const got = fileSha256Hex(ctx.io, pp, hbuf) catch {
+                std.debug.print("error: {s} lists {s}, which is missing\n", .{ man_path, ml.name });
+                return error.ChunkPartMissing;
+            };
+            if (!std.ascii.eqlIgnoreCase(&got, ml.hex)) {
+                std.debug.print("error: {s} does not match {s}\n", .{ ml.name, man_path });
+                return error.ChunkPartCorrupt;
+            }
+        }
+        if (listed != parts.items.len) {
+            std.debug.print("error: {s} lists {d} parts, found {d}\n", .{ man_path, listed, parts.items.len });
+            return error.ChunkPartCountMismatch;
+        }
+    } else |_| {
+        std.debug.print("warning: joining {s} without {s} (unchecked)\n", .{ name, man_path });
+    }
+
+    {
+        var out = try Io.Dir.cwd().createFile(ctx.io, dest, .{});
+        defer out.close(ctx.io);
+        var wbuf: [64 * 1024]u8 = undefined;
+        var fw = out.writer(ctx.io, &wbuf);
+        for (parts.items) |part| {
+            const pp = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ src_dir, part });
+            var f = try Io.Dir.cwd().openFile(ctx.io, pp, .{});
+            defer f.close(ctx.io);
+            var rbuf: [64 * 1024]u8 = undefined;
+            var fr = f.reader(ctx.io, &rbuf);
+            _ = try fr.interface.streamRemaining(&fw.interface);
+        }
+        try fw.interface.flush();
+    }
+    if (whole_hex) |want| {
+        const got = try fileSha256Hex(ctx.io, dest, hbuf);
+        if (!std.ascii.eqlIgnoreCase(&got, want)) {
+            std.debug.print("error: joined {s} does not match its #whole sha256\n", .{name});
+            return error.ChunkWholeCorrupt;
+        }
+    }
+    return true;
+}
+
+fn gunzipTo(ctx: *Ctx, gz_path: []const u8, dest: []const u8) !void {
+    var in = try Io.Dir.cwd().openFile(ctx.io, gz_path, .{});
+    defer in.close(ctx.io);
+    var rbuf: [64 * 1024]u8 = undefined;
+    var fr = in.reader(ctx.io, &rbuf);
+    const window = try ctx.gpa.alloc(u8, std.compress.flate.max_window_len);
+    defer ctx.gpa.free(window);
+    var dec = std.compress.flate.Decompress.init(&fr.interface, .gzip, window);
+    var out = try Io.Dir.cwd().createFile(ctx.io, dest, .{});
+    defer out.close(ctx.io);
+    var wbuf: [64 * 1024]u8 = undefined;
+    var fw = out.writer(ctx.io, &wbuf);
+    _ = try dec.reader.streamRemaining(&fw.interface);
+    try fw.interface.flush();
+}
+
+/// Path of a plain `tier_<t>.jsonl` for a batch; a gzipped and/or split copy is unpacked into
+/// `cache_dir` first. Null when the batch has no such tier.
+fn resolveTierFile(ctx: *Ctx, dir: []const u8, t: []const u8, cache_dir: []const u8) !?[]const u8 {
+    const tiers_dir = try std.fmt.allocPrint(ctx.arena, "{s}/tiers", .{dir});
+    const plain_name = try std.fmt.allocPrint(ctx.arena, "tier_{s}.jsonl", .{t});
+    const gz_name = try std.fmt.allocPrint(ctx.arena, "{s}.gz", .{plain_name});
+    const plain = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ tiers_dir, plain_name });
+    if (fileExists(ctx.io, plain)) return plain;
+
+    try Io.Dir.cwd().createDirPath(ctx.io, cache_dir);
+    const cache_plain = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ cache_dir, plain_name });
+    if (try joinParts(ctx, tiers_dir, plain_name, cache_plain)) {
+        try ctx.temp_files.append(ctx.arena, cache_plain);
+        return cache_plain;
+    }
+    var gz_path = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ tiers_dir, gz_name });
+    if (!fileExists(ctx.io, gz_path)) {
+        const cache_gz = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ cache_dir, gz_name });
+        if (!try joinParts(ctx, tiers_dir, gz_name, cache_gz)) return null;
+        try ctx.temp_files.append(ctx.arena, cache_gz);
+        gz_path = cache_gz;
+    }
+    try gunzipTo(ctx, gz_path, cache_plain);
+    try ctx.temp_files.append(ctx.arena, cache_plain);
+    return cache_plain;
+}
+
+/// The batch's `manifest.json` `mutant_style`, when it is a plain word.
+fn readMutantStyle(ctx: *Ctx, dir: []const u8) []const u8 {
+    const p = std.fmt.allocPrint(ctx.arena, "{s}/manifest.json", .{dir}) catch return "";
+    const raw = Io.Dir.cwd().readFileAlloc(ctx.io, p, ctx.arena, .limited(4 * 1024 * 1024)) catch return "";
+    const M = struct { mutant_style: []const u8 = "" };
+    const parsed = std.json.parseFromSliceLeaky(M, ctx.arena, raw, .{ .ignore_unknown_fields = true }) catch return "";
+    const st = parsed.mutant_style;
+    return if (st.len <= 24 and site.isSafePathSegment(st)) st else "";
+}
+
 pub fn main(init: std.process.Init) !void {
     const gpa = init.gpa;
     const io = init.io;
@@ -588,6 +764,18 @@ pub fn main(init: std.process.Init) !void {
         if (std.mem.eql(u8, a, "--verified") and has_val) {
             try inputs.append(arena, args[i + 1]);
             i += 1;
+        } else if (std.mem.eql(u8, a, "--verified-root") and has_val) {
+            const root = args[i + 1];
+            i += 1;
+            var d = try Io.Dir.cwd().openDir(io, root, .{ .iterate = true });
+            defer d.close(io);
+            var names: std.ArrayList([]const u8) = .empty;
+            var it = d.iterate();
+            while (try it.next(io)) |e| {
+                if (e.kind == .directory and e.name[0] != '.') try names.append(arena, try arena.dupe(u8, e.name));
+            }
+            std.mem.sort([]const u8, names.items, {}, lessStr);
+            for (names.items) |n| try inputs.append(arena, try std.fmt.allocPrint(arena, "{s}/{s}", .{ root, n }));
         } else if (std.mem.eql(u8, a, "--repo") and has_val) {
             cfg.repo = args[i + 1];
             i += 1;
@@ -601,7 +789,7 @@ pub fn main(init: std.process.Init) !void {
             cfg.shard_modules = @max(1, try std.fmt.parseInt(usize, args[i + 1], 10));
             i += 1;
         } else if (std.mem.eql(u8, a, "--help") or std.mem.eql(u8, a, "-h")) {
-            std.debug.print("usage: corpus_site --verified <batch_dir> [--verified ...] [--repo <dir>] [--max-modules N] [--max-bytes N] [--shard-modules N]\n", .{});
+            std.debug.print("usage: corpus_site --verified <batch_dir> [--verified ...] [--verified-root <dir>] [--repo <dir>] [--max-modules N] [--max-bytes N] [--shard-modules N]\n", .{});
             return;
         }
     }
@@ -618,13 +806,22 @@ pub fn main(init: std.process.Init) !void {
         const base = std.fs.path.basename(std.mem.trimEnd(u8, dir, "/"));
         const batch_name = if (site.isSafePathSegment(base)) base else "batch";
         const b: u16 = @intCast(ctx.batches.items.len);
-        try ctx.batches.append(arena, .{ .name = try arena.dupe(u8, batch_name) });
+        try ctx.batches.append(arena, .{ .name = try arena.dupe(u8, batch_name), .style = readMutantStyle(&ctx, dir) });
+        const cache_dir = try std.fmt.allocPrint(arena, "{s}/.zig-cache/corpus-unpack/b{d}", .{ cfg.repo, b });
+        var found: usize = 0;
         for (TIERS, 0..) |t, ti| {
-            const p = try std.fmt.allocPrint(arena, "{s}/tiers/tier_{s}.jsonl", .{ dir, t });
+            const p = try resolveTierFile(&ctx, dir, t, cache_dir) orelse continue;
+            found += 1;
             try scanTierFile(&ctx, p, @intCast(ti), b);
         }
+        if (found == 0) std.debug.print("warning: {s}/tiers has no tier_S/A/B.jsonl (plain, .gz or chunk.sh parts)\n", .{dir});
     }
+    defer for (ctx.temp_files.items) |tf| Io.Dir.cwd().deleteFile(io, tf) catch {};
 
+    if (ctx.total.modules == 0) {
+        std.debug.print("error: no verified modules found in the given batches; leaving docs/data/corpus/ untouched\n", .{});
+        return error.NoVerifiedModules;
+    }
     const window = try selectWindow(gpa, ctx.cands.items, ctx.houses.items.len, cfg.max_modules, cfg.max_bytes);
     defer gpa.free(window);
     var window_bytes: u64 = 0;
@@ -695,6 +892,15 @@ test "selectWindow honours tier order, house round-robin and budgets" {
     const w2 = try selectWindow(gpa, &cands, 2, 6, 250);
     defer gpa.free(w2);
     try std.testing.expectEqual(@as(usize, 2), w2.len);
+}
+
+test "parseManLine reads chunk.sh manifests" {
+    const part = parseManLine("3a556add9ab7c0b5c85ae3a0441215ed9cf620f0199e6b071b44204a9805f50d  tier_S.jsonl.gz.part.aa").?;
+    try std.testing.expectEqualStrings("tier_S.jsonl.gz.part.aa", part.name);
+    try std.testing.expect(!part.whole);
+    const whole = parseManLine("3a556add9ab7c0b5c85ae3a0441215ed9cf620f0199e6b071b44204a9805f50d  tier_S.jsonl.gz  #whole").?;
+    try std.testing.expect(whole.whole);
+    try std.testing.expect(parseManLine("not a line") == null);
 }
 
 test "countLines and clip" {
