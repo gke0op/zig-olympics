@@ -110,6 +110,9 @@
         <a class="nav-tab" href="#sec-dataset" data-section="sec-dataset">
           <span class="nav-idx mono">07</span> Dataset
         </a>
+        <a class="nav-tab" href="#sec-corpus" data-section="sec-corpus">
+          <span class="nav-idx mono">08</span> Verified Corpus
+        </a>
       </div>
     </div>
   </nav>
@@ -686,6 +689,126 @@
             <button type="button" class="btn btn-ghost btn-xs snippet-copy" id="btn-copy-snippet">Copy Snippet</button>
           </div>
           <pre class="snippet-code mono" id="dataset-snippet-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 8: LIVING VERIFIED CORPUS (Hellanodikai-judged batches)  -->
+    <!-- ================================================================ -->
+    <section class="arena-section" id="sec-corpus" aria-labelledby="title-corpus">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">08 // LIVING DATASET &middot; INDEPENDENTLY RE-JUDGED ON LINUX</div>
+          <h2 class="section-title" id="title-corpus">Verified Corpus</h2>
+        </div>
+        <div class="section-meta mono">
+          <span class="badge badge-cyan" id="corpus-updated">--</span>
+          <span class="badge badge-muted" id="corpus-batches">-- batches</span>
+        </div>
+      </div>
+
+      <div class="panel corpus-empty mono" id="corpus-empty" hidden>
+        No verified batches have been imported yet. Run <code>zig build corpus -- --verified &lt;batch_dir&gt;</code> to fill this section.
+      </div>
+
+      <div id="corpus-body" hidden>
+        <div class="corpus-top">
+          <div class="panel corpus-stats">
+            <div class="corpus-kpis mono">
+              <div class="ds-stat">
+                <span class="ds-stat-label">VERIFIED MODULES</span>
+                <strong class="ds-stat-val num" id="corpus-modules">--</strong>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">&asymp; ZIG 0.17 TOKENS</span>
+                <strong class="ds-stat-val num" id="corpus-tokens">--</strong>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">HOUSES &middot; ATHLETES</span>
+                <strong class="ds-stat-val num" id="corpus-houses">--</strong>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">MEAN MUTANT KILL</span>
+                <strong class="ds-stat-val num" id="corpus-kill">--</strong>
+              </div>
+            </div>
+            <div class="tier-bar" id="corpus-tier-bar" role="img" aria-label="Tier split"></div>
+            <div class="tier-legend mono" id="corpus-tier-legend"></div>
+            <p class="corpus-note" id="corpus-note"></p>
+          </div>
+          <div class="panel corpus-growth">
+            <div class="pane-head mono"><span class="pane-title">Growth</span><span class="text-muted" id="corpus-growth-label">verified modules per day</span></div>
+            <div class="corpus-growth-plot" id="corpus-growth"></div>
+          </div>
+        </div>
+
+        <div class="corpus-tables">
+          <div class="panel">
+            <div class="pane-head mono"><span class="pane-title">Provenance by house</span></div>
+            <div class="table-wrap corpus-table-wrap">
+              <table class="data-table compact" id="tbl-corpus-houses">
+                <thead><tr><th>House</th><th>Model</th><th class="num">Modules</th><th class="num">S</th><th class="num">A</th><th class="num">B</th><th class="num">&asymp; Tokens</th><th class="num">Kill</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="pane-head mono"><span class="pane-title">Batches landed</span></div>
+            <div class="table-wrap corpus-table-wrap">
+              <table class="data-table compact" id="tbl-corpus-batches">
+                <thead><tr><th>Batch</th><th class="num">Modules</th><th class="num">S</th><th class="num">A</th><th class="num">B</th><th class="num">&asymp; Tokens</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel vault-toolbar">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input type="search" class="input-field" id="corpus-search" placeholder="Search task, athlete, house or sha&hellip;" aria-label="Search verified corpus">
+              <div class="btn-group" role="group" aria-label="Filter by tier">
+                <button type="button" class="btn btn-ghost btn-sm active" data-corpus-tier="">All</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-corpus-tier="S">S</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-corpus-tier="A">A</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-corpus-tier="B">B</button>
+              </div>
+              <select class="select-field" id="corpus-house-filter" aria-label="Filter corpus by house">
+                <option value="">All Houses</option>
+              </select>
+              <select class="select-field" id="corpus-sort" aria-label="Sort corpus">
+                <option value="kill">Best mutant kill</option>
+                <option value="tokens">Largest</option>
+                <option value="recent">Newest batch</option>
+              </select>
+            </div>
+            <div class="toolbar-right mono text-muted" id="corpus-count">0 modules</div>
+          </div>
+        </div>
+
+        <div class="corpus-browser">
+          <div class="panel corpus-list-panel">
+            <ol class="corpus-list" id="corpus-list"></ol>
+            <div class="corpus-pager mono">
+              <button type="button" class="btn btn-ghost btn-xs" id="corpus-prev">&larr; Prev</button>
+              <span id="corpus-page">--</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="corpus-next">Next &rarr;</button>
+            </div>
+          </div>
+          <article class="panel code-pane corpus-viewer" aria-live="polite">
+            <div class="pane-head mono">
+              <span class="pane-title" id="corpus-file">Pick a module</span>
+              <span class="corpus-viewer-btns">
+                <button type="button" class="btn btn-ghost btn-xs" id="corpus-link" disabled>Copy Link</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="corpus-copy" disabled>Copy Zig Source</button>
+              </span>
+            </div>
+            <div class="inspector-metrics mono" id="corpus-meta"></div>
+            <div class="code-scroll corpus-code" id="corpus-code">
+              <div class="empty-state mono">Select a module on the left to read its verified Zig 0.17 source.</div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

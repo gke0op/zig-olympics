@@ -46,7 +46,7 @@ jobs:
         run: zig version
 
       - name: Check Formatting
-        run: zig fmt --check build.zig src/grader.zig src/forge.zig src/radar.zig src/serve.zig src/sync_site.zig src/autopublish.zig src/wasm_test_runner.zig
+        run: zig fmt --check build.zig src/grader.zig src/forge.zig src/radar.zig src/serve.zig src/sync_site.zig src/autopublish.zig src/wasm_test_runner.zig src/corpus_site.zig
 
       - name: Build Native ReleaseFast Binaries
         run: zig build -Doptimize=ReleaseFast --summary all
