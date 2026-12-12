@@ -143,7 +143,7 @@ function renderTables() {
     .join('');
   const batches = [...(cs.manifest.batches || [])].reverse();
   $('#tbl-corpus-batches tbody').innerHTML = batches
-    .map((b) => `<tr><td class="mono">${escapeHtml(b.batch)}</td><td class="num">${fmtInt(b.modules)}</td>
+    .map((b) => `<tr><td class="mono">${escapeHtml(b.batch)}</td><td class="mono text-muted" title="Mutant style the judge used for this batch">${escapeHtml(b.mutant_style || '--')}</td><td class="num">${fmtInt(b.modules)}</td>
       <td class="num">${fmtInt(b.S)}</td><td class="num">${fmtInt(b.A)}</td><td class="num">${fmtInt(b.B)}</td><td class="num">${fmtCompact(b.approx_tokens)}</td></tr>`)
     .join('');
 

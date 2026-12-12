@@ -231,6 +231,9 @@ zig build sync -- --source /path/to/tournament
 # Import Hellanodikai-verified batches (tiers/tier_{S,A,B}.jsonl) into the Arena's living
 # Verified Corpus: full totals for every module, a bounded readable window of source on the page
 zig build corpus -- --verified /path/to/judged-batch [--verified /path/to/next-batch ...]
+# or import every batch folder under one root (e.g. a copy of the Drive verified/ folder);
+# gzipped tiers and chunk.sh parts are checked against their .parts.sha256 and unpacked automatically
+zig build corpus -- --verified-root /path/to/verified
 
 # Launch the local GitHub Pages Arena + WASM test runner preview server
 zig build serve
