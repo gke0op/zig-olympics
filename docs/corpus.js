@@ -77,6 +77,8 @@ function renderSummary() {
   $('#corpus-tokens').textContent = fmtCompact(t.approx_tokens);
   $('#corpus-houses').textContent = `${fmtInt((m.houses || []).length)} · ${fmtInt(m.athletes_total)}`;
   $('#corpus-kill').textContent = Number.isFinite(Number(t.mean_kill)) ? Number(t.mean_kill).toFixed(3) : '--';
+  $('#corpus-banner-text').textContent = `${fmtInt(total)} re-judged Zig modules · ~${fmtCompact(t.approx_tokens)} tokens · ${fmtInt((m.batches || []).length)} batches`;
+  $('#corpus-banner').hidden = false;
 
   const tiers = ['S', 'A', 'B'].map((k) => ({ k, n: Number(t[k]) || 0 }));
   $('#corpus-tier-bar').innerHTML = tiers

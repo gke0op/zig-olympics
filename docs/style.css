@@ -2504,3 +2504,8 @@ input[type="range"]::-moz-range-thumb {
   .corpus-top, .corpus-tables, .corpus-browser { grid-template-columns: 1fr; }
   .corpus-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.corpus-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; padding: 12px 16px; text-decoration: none; color: var(--text-primary, #fff); font-size: 0.82rem; border: 1px solid var(--amber); box-shadow: 0 0 18px var(--amber-glow); }
+.corpus-banner[hidden] { display: none; }
+.corpus-banner-tag { color: var(--amber-bright); font-weight: 700; letter-spacing: 0.06em; }
+.corpus-banner-go { margin-left: auto; color: var(--amber-bright); }
+.corpus-banner:hover { border-color: var(--amber-bright); }
