@@ -270,12 +270,16 @@ pub fn selectWindow(gpa: Allocator, cands: []Cand, n_houses: usize, max_modules:
     @memset(next, 0);
     for (cands) |c| try buckets[@as(usize, c.tier) * n_houses + c.house].append(gpa, c);
 
-    // Pass 0 applies the tier quotas (unused share carries to the next tier); pass 1 fills any
-    // room still left, again best tier first, so a thin tier never leaves the window short.
+    // Pass 0 applies the tier quotas to both modules and bytes (unused share carries to the next
+    // tier, so a byte-heavy tier S cannot crowd A and B out); pass 1 fills any room still left,
+    // again best tier first, so a thin tier never leaves the window short.
     for (0..2) |pass| {
         var carry: usize = 0;
+        var byte_carry: u64 = 0;
         for (0..TIERS.len) |t| {
             const quota = if (pass == 0) max_modules * TIER_QUOTA_PCT[t] / 100 + carry else max_modules -| picked.items.len;
+            const byte_quota: u64 = if (pass == 0) max_bytes / 100 * TIER_QUOTA_PCT[t] + byte_carry else max_bytes;
+            var tier_bytes: u64 = 0;
             var took: usize = 0;
             var progressed = true;
             while (took < quota and progressed) {
@@ -285,9 +289,11 @@ pub fn selectWindow(gpa: Allocator, cands: []Cand, n_houses: usize, max_modules:
                     const bi = t * n_houses + h;
                     while (next[bi] < buckets[bi].items.len) {
                         const c = buckets[bi].items[next[bi]];
+                        if (pass == 0 and tier_bytes + c.bytes > byte_quota) break; // left for pass 1
                         next[bi] += 1;
                         if (used_bytes + c.bytes > max_bytes) continue;
                         used_bytes += c.bytes;
+                        tier_bytes += c.bytes;
                         try picked.append(gpa, c);
                         took += 1;
                         progressed = true;
@@ -296,6 +302,7 @@ pub fn selectWindow(gpa: Allocator, cands: []Cand, n_houses: usize, max_modules:
                 }
             }
             carry = quota - took;
+            byte_carry = byte_quota -| tier_bytes;
         }
     }
     return picked.toOwnedSlice(gpa);
@@ -710,10 +717,15 @@ fn gunzipTo(ctx: *Ctx, gz_path: []const u8, dest: []const u8) !void {
     try fw.interface.flush();
 }
 
-/// Path of a plain `tier_<t>.jsonl` for a batch; a gzipped and/or split copy is unpacked into
-/// `cache_dir` first. Null when the batch has no such tier.
+/// Path of a plain `tier_<t>.jsonl` for a batch (under `tiers/` or flat in the batch dir); a gzipped
+/// and/or split copy is unpacked into `cache_dir` first. Null when the batch has no such tier.
 fn resolveTierFile(ctx: *Ctx, dir: []const u8, t: []const u8, cache_dir: []const u8) !?[]const u8 {
-    const tiers_dir = try std.fmt.allocPrint(ctx.arena, "{s}/tiers", .{dir});
+    const tiers_sub = try std.fmt.allocPrint(ctx.arena, "{s}/tiers", .{dir});
+    // The judge's run dir keeps tiers under tiers/; its Drive upload lays them flat in the batch dir.
+    return (try resolveTierIn(ctx, tiers_sub, t, cache_dir)) orelse try resolveTierIn(ctx, dir, t, cache_dir);
+}
+
+fn resolveTierIn(ctx: *Ctx, tiers_dir: []const u8, t: []const u8, cache_dir: []const u8) !?[]const u8 {
     const plain_name = try std.fmt.allocPrint(ctx.arena, "tier_{s}.jsonl", .{t});
     const gz_name = try std.fmt.allocPrint(ctx.arena, "{s}.gz", .{plain_name});
     const plain = try std.fmt.allocPrint(ctx.arena, "{s}/{s}", .{ tiers_dir, plain_name });
@@ -814,7 +826,7 @@ pub fn main(init: std.process.Init) !void {
             found += 1;
             try scanTierFile(&ctx, p, @intCast(ti), b);
         }
-        if (found == 0) std.debug.print("warning: {s}/tiers has no tier_S/A/B.jsonl (plain, .gz or chunk.sh parts)\n", .{dir});
+        if (found == 0) std.debug.print("warning: {s} has no tier_S/A/B.jsonl (plain, .gz or chunk.sh parts, under tiers/ or flat)\n", .{dir});
     }
     defer for (ctx.temp_files.items) |tf| Io.Dir.cwd().deleteFile(io, tf) catch {};
 
