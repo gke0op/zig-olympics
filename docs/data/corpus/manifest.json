@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-12T01:56:09Z",
+  "generated_at": "2026-12-13T14:12:49Z",
   "token_estimate": "bytes / 4 (same estimate the judge reports)",
   "totals": {
-    "modules": 21125,
-    "approx_tokens": 105222563,
-    "bytes": 420890255,
-    "S": 4487,
-    "A": 9324,
-    "B": 7314,
-    "mean_kill": 0.801
+    "modules": 89230,
+    "approx_tokens": 444098495,
+    "bytes": 1776393982,
+    "S": 17920,
+    "A": 38952,
+    "B": 32358,
+    "mean_kill": 0.797
   },
   "duplicates_skipped": 0,
   "malformed_rows": 0,
-  "withheld_from_site": 88,
+  "withheld_from_site": 330,
   "site_window": {
-    "modules": 865,
-    "bytes": 16776706,
+    "modules": 876,
+    "bytes": 16777150,
     "shards": 9,
     "max_modules": 3000,
     "max_bytes": 16777216
@@ -200,13 +200,13 @@
     {
       "house": "OR-Muse-Ember-1.1",
       "model": "meta/muse-ember-1.1:free",
-      "modules": 21005,
-      "approx_tokens": 104622069,
-      "bytes": 418488278,
-      "S": 4465,
-      "A": 9277,
-      "B": 7263,
-      "mean_kill": 0.801
+      "modules": 89110,
+      "approx_tokens": 443498001,
+      "bytes": 1773992005,
+      "S": 17898,
+      "A": 38905,
+      "B": 32307,
+      "mean_kill": 0.797
     }
   ],
   "batches": [
@@ -230,509 +230,542 @@
       "A": 9321,
       "B": 7313,
       "mean_kill": 0.801
+    },
+    {
+      "batch": "backlog-003",
+      "mutant_style": "paired",
+      "modules": 24977,
+      "approx_tokens": 127946141,
+      "bytes": 511784567,
+      "S": 5643,
+      "A": 10859,
+      "B": 8475,
+      "mean_kill": 0.805
+    },
+    {
+      "batch": "backlog-004",
+      "mutant_style": "paired",
+      "modules": 11661,
+      "approx_tokens": 60389197,
+      "bytes": 241556789,
+      "S": 2976,
+      "A": 5170,
+      "B": 3515,
+      "mean_kill": 0.816
+    },
+    {
+      "batch": "backlog-005",
+      "mutant_style": "paired",
+      "modules": 31467,
+      "approx_tokens": 150540592,
+      "bytes": 602162371,
+      "S": 4814,
+      "A": 13599,
+      "B": 13054,
+      "mean_kill": 0.781
     }
   ],
   "athletes_total": 780,
   "athletes": [
     {
-      "athlete": "or615",
-      "modules": 45,
-      "approx_tokens": 220948,
-      "bytes": 883793,
-      "S": 9,
-      "A": 23,
-      "B": 13,
-      "mean_kill": 0.805
-    },
-    {
-      "athlete": "or17",
-      "modules": 43,
-      "approx_tokens": 223714,
-      "bytes": 894858,
-      "S": 5,
-      "A": 21,
-      "B": 17,
-      "mean_kill": 0.79
-    },
-    {
-      "athlete": "or328",
-      "modules": 40,
-      "approx_tokens": 197813,
-      "bytes": 791255,
-      "S": 6,
-      "A": 20,
-      "B": 14,
-      "mean_kill": 0.781
-    },
-    {
-      "athlete": "or752",
-      "modules": 40,
-      "approx_tokens": 214959,
-      "bytes": 859836,
-      "S": 9,
-      "A": 12,
-      "B": 19,
-      "mean_kill": 0.776
-    },
-    {
-      "athlete": "or411",
-      "modules": 39,
-      "approx_tokens": 187902,
-      "bytes": 751608,
-      "S": 6,
-      "A": 26,
-      "B": 7,
-      "mean_kill": 0.83
-    },
-    {
-      "athlete": "or653",
-      "modules": 39,
-      "approx_tokens": 190001,
-      "bytes": 760004,
-      "S": 9,
-      "A": 19,
-      "B": 11,
-      "mean_kill": 0.824
-    },
-    {
-      "athlete": "or432",
-      "modules": 38,
-      "approx_tokens": 191178,
-      "bytes": 764712,
-      "S": 6,
-      "A": 17,
-      "B": 15,
-      "mean_kill": 0.771
-    },
-    {
-      "athlete": "or44",
-      "modules": 38,
-      "approx_tokens": 187186,
-      "bytes": 748744,
-      "S": 7,
-      "A": 19,
-      "B": 12,
-      "mean_kill": 0.816
-    },
-    {
-      "athlete": "or508",
-      "modules": 38,
-      "approx_tokens": 185283,
-      "bytes": 741132,
-      "S": 9,
-      "A": 17,
-      "B": 12,
+      "athlete": "or343",
+      "modules": 143,
+      "approx_tokens": 713395,
+      "bytes": 2853583,
+      "S": 29,
+      "A": 66,
+      "B": 48,
       "mean_kill": 0.798
     },
     {
-      "athlete": "or540",
-      "modules": 38,
-      "approx_tokens": 186931,
-      "bytes": 747727,
-      "S": 8,
-      "A": 17,
-      "B": 13,
-      "mean_kill": 0.811
-    },
-    {
-      "athlete": "or584",
-      "modules": 38,
-      "approx_tokens": 188985,
-      "bytes": 755940,
-      "S": 7,
-      "A": 17,
-      "B": 14,
-      "mean_kill": 0.821
-    },
-    {
-      "athlete": "or691",
-      "modules": 38,
-      "approx_tokens": 179560,
-      "bytes": 718242,
-      "S": 11,
-      "A": 13,
-      "B": 14,
-      "mean_kill": 0.82
-    },
-    {
-      "athlete": "or700",
-      "modules": 38,
-      "approx_tokens": 201618,
-      "bytes": 806475,
-      "S": 9,
-      "A": 16,
-      "B": 13,
-      "mean_kill": 0.809
-    },
-    {
-      "athlete": "or191",
-      "modules": 37,
-      "approx_tokens": 178235,
-      "bytes": 712940,
-      "S": 6,
-      "A": 15,
-      "B": 16,
-      "mean_kill": 0.771
-    },
-    {
-      "athlete": "or255",
-      "modules": 37,
-      "approx_tokens": 174805,
-      "bytes": 699222,
-      "S": 10,
-      "A": 17,
-      "B": 10,
-      "mean_kill": 0.826
-    },
-    {
-      "athlete": "or292",
-      "modules": 37,
-      "approx_tokens": 191430,
-      "bytes": 765723,
-      "S": 8,
-      "A": 15,
-      "B": 14,
-      "mean_kill": 0.786
-    },
-    {
-      "athlete": "or33",
-      "modules": 37,
-      "approx_tokens": 186848,
-      "bytes": 747395,
-      "S": 6,
-      "A": 20,
-      "B": 11,
-      "mean_kill": 0.784
-    },
-    {
-      "athlete": "or52",
-      "modules": 37,
-      "approx_tokens": 180966,
-      "bytes": 723866,
-      "S": 6,
-      "A": 14,
-      "B": 17,
-      "mean_kill": 0.799
-    },
-    {
-      "athlete": "or524",
-      "modules": 37,
-      "approx_tokens": 182308,
-      "bytes": 729233,
-      "S": 7,
-      "A": 14,
-      "B": 16,
-      "mean_kill": 0.792
-    },
-    {
       "athlete": "or528",
-      "modules": 37,
-      "approx_tokens": 185640,
-      "bytes": 742561,
-      "S": 10,
-      "A": 11,
-      "B": 16,
-      "mean_kill": 0.79
-    },
-    {
-      "athlete": "or55",
-      "modules": 37,
-      "approx_tokens": 187055,
-      "bytes": 748223,
-      "S": 7,
-      "A": 16,
-      "B": 14,
+      "modules": 143,
+      "approx_tokens": 737456,
+      "bytes": 2949825,
+      "S": 35,
+      "A": 59,
+      "B": 49,
       "mean_kill": 0.804
-    },
-    {
-      "athlete": "or687",
-      "modules": 37,
-      "approx_tokens": 181168,
-      "bytes": 724675,
-      "S": 8,
-      "A": 15,
-      "B": 14,
-      "mean_kill": 0.792
-    },
-    {
-      "athlete": "or82",
-      "modules": 37,
-      "approx_tokens": 177026,
-      "bytes": 708107,
-      "S": 6,
-      "A": 18,
-      "B": 13,
-      "mean_kill": 0.812
-    },
-    {
-      "athlete": "or11",
-      "modules": 36,
-      "approx_tokens": 172313,
-      "bytes": 689252,
-      "S": 7,
-      "A": 15,
-      "B": 14,
-      "mean_kill": 0.794
     },
     {
       "athlete": "or129",
-      "modules": 36,
-      "approx_tokens": 177427,
-      "bytes": 709709,
-      "S": 11,
-      "A": 11,
-      "B": 14,
-      "mean_kill": 0.79
-    },
-    {
-      "athlete": "or140",
-      "modules": 36,
-      "approx_tokens": 176263,
-      "bytes": 705055,
-      "S": 10,
-      "A": 16,
-      "B": 10,
-      "mean_kill": 0.826
-    },
-    {
-      "athlete": "or178",
-      "modules": 36,
-      "approx_tokens": 178354,
-      "bytes": 713419,
-      "S": 6,
-      "A": 16,
-      "B": 14,
-      "mean_kill": 0.775
-    },
-    {
-      "athlete": "or377",
-      "modules": 36,
-      "approx_tokens": 181834,
-      "bytes": 727337,
-      "S": 5,
-      "A": 14,
-      "B": 17,
-      "mean_kill": 0.77
-    },
-    {
-      "athlete": "or382",
-      "modules": 36,
-      "approx_tokens": 173630,
-      "bytes": 694523,
-      "S": 4,
-      "A": 18,
-      "B": 14,
-      "mean_kill": 0.782
-    },
-    {
-      "athlete": "or46",
-      "modules": 36,
-      "approx_tokens": 182051,
-      "bytes": 728204,
-      "S": 7,
-      "A": 14,
-      "B": 15,
-      "mean_kill": 0.772
-    },
-    {
-      "athlete": "or482",
-      "modules": 36,
-      "approx_tokens": 184962,
-      "bytes": 739851,
-      "S": 9,
-      "A": 17,
-      "B": 10,
-      "mean_kill": 0.816
-    },
-    {
-      "athlete": "or511",
-      "modules": 36,
-      "approx_tokens": 171820,
-      "bytes": 687282,
-      "S": 7,
-      "A": 19,
-      "B": 10,
-      "mean_kill": 0.793
-    },
-    {
-      "athlete": "or539",
-      "modules": 36,
-      "approx_tokens": 174604,
-      "bytes": 698416,
-      "S": 5,
-      "A": 18,
-      "B": 13,
-      "mean_kill": 0.807
-    },
-    {
-      "athlete": "or58",
-      "modules": 36,
-      "approx_tokens": 182273,
-      "bytes": 729095,
-      "S": 8,
-      "A": 16,
-      "B": 12,
-      "mean_kill": 0.806
-    },
-    {
-      "athlete": "or664",
-      "modules": 36,
-      "approx_tokens": 191800,
-      "bytes": 767200,
-      "S": 4,
-      "A": 17,
-      "B": 15,
-      "mean_kill": 0.777
-    },
-    {
-      "athlete": "or695",
-      "modules": 36,
-      "approx_tokens": 181315,
-      "bytes": 725260,
-      "S": 9,
-      "A": 17,
-      "B": 10,
-      "mean_kill": 0.804
-    },
-    {
-      "athlete": "or703",
-      "modules": 36,
-      "approx_tokens": 162727,
-      "bytes": 650909,
-      "S": 2,
-      "A": 19,
-      "B": 15,
-      "mean_kill": 0.767
-    },
-    {
-      "athlete": "or750",
-      "modules": 36,
-      "approx_tokens": 172247,
-      "bytes": 688989,
-      "S": 3,
-      "A": 20,
-      "B": 13,
-      "mean_kill": 0.783
-    },
-    {
-      "athlete": "or02",
-      "modules": 35,
-      "approx_tokens": 161515,
-      "bytes": 646062,
-      "S": 8,
-      "A": 15,
-      "B": 12,
-      "mean_kill": 0.79
-    },
-    {
-      "athlete": "or166",
-      "modules": 35,
-      "approx_tokens": 160763,
-      "bytes": 643053,
-      "S": 9,
-      "A": 17,
-      "B": 9,
-      "mean_kill": 0.809
-    },
-    {
-      "athlete": "or196",
-      "modules": 35,
-      "approx_tokens": 180821,
-      "bytes": 723286,
-      "S": 8,
-      "A": 12,
-      "B": 15,
-      "mean_kill": 0.793
-    },
-    {
-      "athlete": "or209",
-      "modules": 35,
-      "approx_tokens": 174332,
-      "bytes": 697329,
-      "S": 10,
-      "A": 7,
-      "B": 18,
-      "mean_kill": 0.787
-    },
-    {
-      "athlete": "or236",
-      "modules": 35,
-      "approx_tokens": 168346,
-      "bytes": 673386,
-      "S": 2,
-      "A": 19,
-      "B": 14,
-      "mean_kill": 0.771
-    },
-    {
-      "athlete": "or266",
-      "modules": 35,
-      "approx_tokens": 167702,
-      "bytes": 670811,
-      "S": 6,
-      "A": 15,
-      "B": 14,
-      "mean_kill": 0.784
-    },
-    {
-      "athlete": "or327",
-      "modules": 35,
-      "approx_tokens": 174151,
-      "bytes": 696604,
-      "S": 9,
-      "A": 18,
-      "B": 8,
-      "mean_kill": 0.822
-    },
-    {
-      "athlete": "or337",
-      "modules": 35,
-      "approx_tokens": 174033,
-      "bytes": 696133,
-      "S": 11,
-      "A": 11,
-      "B": 13,
+      "modules": 142,
+      "approx_tokens": 697447,
+      "bytes": 2789791,
+      "S": 36,
+      "A": 56,
+      "B": 50,
       "mean_kill": 0.813
     },
     {
-      "athlete": "or348",
-      "modules": 35,
-      "approx_tokens": 173641,
-      "bytes": 694564,
-      "S": 6,
-      "A": 21,
-      "B": 8,
-      "mean_kill": 0.835
-    },
-    {
-      "athlete": "or351",
-      "modules": 35,
-      "approx_tokens": 165588,
-      "bytes": 662354,
-      "S": 6,
-      "A": 20,
-      "B": 9,
-      "mean_kill": 0.809
-    },
-    {
-      "athlete": "or37",
-      "modules": 35,
-      "approx_tokens": 182814,
-      "bytes": 731259,
-      "S": 10,
-      "A": 11,
-      "B": 14,
-      "mean_kill": 0.791
+      "athlete": "or255",
+      "modules": 142,
+      "approx_tokens": 709494,
+      "bytes": 2837978,
+      "S": 26,
+      "A": 59,
+      "B": 57,
+      "mean_kill": 0.794
     },
     {
       "athlete": "or420",
-      "modules": 35,
-      "approx_tokens": 172916,
-      "bytes": 691667,
-      "S": 8,
-      "A": 14,
-      "B": 13,
+      "modules": 141,
+      "approx_tokens": 699885,
+      "bytes": 2799541,
+      "S": 30,
+      "A": 60,
+      "B": 51,
+      "mean_kill": 0.809
+    },
+    {
+      "athlete": "or23",
+      "modules": 140,
+      "approx_tokens": 689487,
+      "bytes": 2757951,
+      "S": 19,
+      "A": 57,
+      "B": 64,
+      "mean_kill": 0.773
+    },
+    {
+      "athlete": "or153",
+      "modules": 139,
+      "approx_tokens": 709869,
+      "bytes": 2839477,
+      "S": 27,
+      "A": 64,
+      "B": 48,
+      "mean_kill": 0.803
+    },
+    {
+      "athlete": "or364",
+      "modules": 139,
+      "approx_tokens": 689346,
+      "bytes": 2757387,
+      "S": 36,
+      "A": 55,
+      "B": 48,
+      "mean_kill": 0.805
+    },
+    {
+      "athlete": "or71",
+      "modules": 139,
+      "approx_tokens": 700660,
+      "bytes": 2802642,
+      "S": 26,
+      "A": 66,
+      "B": 47,
+      "mean_kill": 0.803
+    },
+    {
+      "athlete": "or541",
+      "modules": 138,
+      "approx_tokens": 681308,
+      "bytes": 2725235,
+      "S": 33,
+      "A": 68,
+      "B": 37,
+      "mean_kill": 0.828
+    },
+    {
+      "athlete": "or562",
+      "modules": 138,
+      "approx_tokens": 671357,
+      "bytes": 2685428,
+      "S": 27,
+      "A": 63,
+      "B": 48,
+      "mean_kill": 0.787
+    },
+    {
+      "athlete": "or653",
+      "modules": 138,
+      "approx_tokens": 676538,
+      "bytes": 2706152,
+      "S": 26,
+      "A": 64,
+      "B": 48,
+      "mean_kill": 0.8
+    },
+    {
+      "athlete": "or77",
+      "modules": 138,
+      "approx_tokens": 693265,
+      "bytes": 2773062,
+      "S": 25,
+      "A": 62,
+      "B": 51,
+      "mean_kill": 0.785
+    },
+    {
+      "athlete": "or625",
+      "modules": 137,
+      "approx_tokens": 694606,
+      "bytes": 2778425,
+      "S": 24,
+      "A": 63,
+      "B": 50,
+      "mean_kill": 0.802
+    },
+    {
+      "athlete": "or68",
+      "modules": 137,
+      "approx_tokens": 686198,
+      "bytes": 2744792,
+      "S": 39,
+      "A": 49,
+      "B": 49,
+      "mean_kill": 0.817
+    },
+    {
+      "athlete": "or79",
+      "modules": 137,
+      "approx_tokens": 690488,
+      "bytes": 2761954,
+      "S": 24,
+      "A": 60,
+      "B": 53,
+      "mean_kill": 0.783
+    },
+    {
+      "athlete": "or266",
+      "modules": 136,
+      "approx_tokens": 670598,
+      "bytes": 2682395,
+      "S": 31,
+      "A": 63,
+      "B": 42,
+      "mean_kill": 0.811
+    },
+    {
+      "athlete": "or345",
+      "modules": 136,
+      "approx_tokens": 674096,
+      "bytes": 2696384,
+      "S": 28,
+      "A": 60,
+      "B": 48,
+      "mean_kill": 0.805
+    },
+    {
+      "athlete": "or301",
+      "modules": 135,
+      "approx_tokens": 665734,
+      "bytes": 2662939,
+      "S": 31,
+      "A": 59,
+      "B": 45,
+      "mean_kill": 0.8
+    },
+    {
+      "athlete": "or46",
+      "modules": 135,
+      "approx_tokens": 675810,
+      "bytes": 2703242,
+      "S": 26,
+      "A": 57,
+      "B": 52,
+      "mean_kill": 0.785
+    },
+    {
+      "athlete": "or540",
+      "modules": 135,
+      "approx_tokens": 675357,
+      "bytes": 2701430,
+      "S": 27,
+      "A": 57,
+      "B": 51,
+      "mean_kill": 0.798
+    },
+    {
+      "athlete": "or701",
+      "modules": 135,
+      "approx_tokens": 665541,
+      "bytes": 2662165,
+      "S": 28,
+      "A": 53,
+      "B": 54,
+      "mean_kill": 0.792
+    },
+    {
+      "athlete": "or747",
+      "modules": 135,
+      "approx_tokens": 677442,
+      "bytes": 2709770,
+      "S": 33,
+      "A": 57,
+      "B": 45,
+      "mean_kill": 0.801
+    },
+    {
+      "athlete": "or292",
+      "modules": 134,
+      "approx_tokens": 679727,
+      "bytes": 2718909,
+      "S": 18,
+      "A": 60,
+      "B": 56,
+      "mean_kill": 0.779
+    },
+    {
+      "athlete": "or33",
+      "modules": 134,
+      "approx_tokens": 649482,
+      "bytes": 2597928,
+      "S": 22,
+      "A": 69,
+      "B": 43,
+      "mean_kill": 0.788
+    },
+    {
+      "athlete": "or411",
+      "modules": 134,
+      "approx_tokens": 659753,
+      "bytes": 2639014,
+      "S": 24,
+      "A": 68,
+      "B": 42,
+      "mean_kill": 0.8
+    },
+    {
+      "athlete": "or666",
+      "modules": 134,
+      "approx_tokens": 660521,
+      "bytes": 2642085,
+      "S": 31,
+      "A": 64,
+      "B": 39,
+      "mean_kill": 0.805
+    },
+    {
+      "athlete": "or687",
+      "modules": 134,
+      "approx_tokens": 680890,
+      "bytes": 2723563,
+      "S": 24,
+      "A": 65,
+      "B": 45,
+      "mean_kill": 0.801
+    },
+    {
+      "athlete": "or52",
+      "modules": 133,
+      "approx_tokens": 680937,
+      "bytes": 2723750,
+      "S": 28,
+      "A": 59,
+      "B": 46,
+      "mean_kill": 0.808
+    },
+    {
+      "athlete": "or691",
+      "modules": 133,
+      "approx_tokens": 646774,
+      "bytes": 2587096,
+      "S": 26,
+      "A": 57,
+      "B": 50,
+      "mean_kill": 0.803
+    },
+    {
+      "athlete": "or82",
+      "modules": 133,
+      "approx_tokens": 647884,
+      "bytes": 2591536,
+      "S": 21,
+      "A": 60,
+      "B": 52,
+      "mean_kill": 0.792
+    },
+    {
+      "athlete": "or109",
+      "modules": 132,
+      "approx_tokens": 660434,
+      "bytes": 2641736,
+      "S": 26,
+      "A": 65,
+      "B": 41,
+      "mean_kill": 0.795
+    },
+    {
+      "athlete": "or284",
+      "modules": 132,
+      "approx_tokens": 653759,
+      "bytes": 2615038,
+      "S": 23,
+      "A": 62,
+      "B": 47,
+      "mean_kill": 0.786
+    },
+    {
+      "athlete": "or533",
+      "modules": 132,
+      "approx_tokens": 642900,
+      "bytes": 2571601,
+      "S": 29,
+      "A": 59,
+      "B": 44,
+      "mean_kill": 0.806
+    },
+    {
+      "athlete": "or636",
+      "modules": 132,
+      "approx_tokens": 633240,
+      "bytes": 2532961,
+      "S": 28,
+      "A": 66,
+      "B": 38,
+      "mean_kill": 0.801
+    },
+    {
+      "athlete": "or641",
+      "modules": 132,
+      "approx_tokens": 648533,
+      "bytes": 2594135,
+      "S": 35,
+      "A": 50,
+      "B": 47,
       "mean_kill": 0.818
+    },
+    {
+      "athlete": "or664",
+      "modules": 132,
+      "approx_tokens": 674998,
+      "bytes": 2699995,
+      "S": 21,
+      "A": 59,
+      "B": 52,
+      "mean_kill": 0.784
+    },
+    {
+      "athlete": "or675",
+      "modules": 132,
+      "approx_tokens": 668925,
+      "bytes": 2675703,
+      "S": 26,
+      "A": 53,
+      "B": 53,
+      "mean_kill": 0.787
+    },
+    {
+      "athlete": "or704",
+      "modules": 132,
+      "approx_tokens": 662561,
+      "bytes": 2650246,
+      "S": 21,
+      "A": 62,
+      "B": 49,
+      "mean_kill": 0.786
+    },
+    {
+      "athlete": "or742",
+      "modules": 132,
+      "approx_tokens": 673851,
+      "bytes": 2695407,
+      "S": 26,
+      "A": 52,
+      "B": 54,
+      "mean_kill": 0.789
+    },
+    {
+      "athlete": "or93",
+      "modules": 132,
+      "approx_tokens": 665476,
+      "bytes": 2661906,
+      "S": 26,
+      "A": 65,
+      "B": 41,
+      "mean_kill": 0.813
+    },
+    {
+      "athlete": "or209",
+      "modules": 131,
+      "approx_tokens": 651130,
+      "bytes": 2604520,
+      "S": 30,
+      "A": 54,
+      "B": 47,
+      "mean_kill": 0.804
+    },
+    {
+      "athlete": "or211",
+      "modules": 131,
+      "approx_tokens": 661108,
+      "bytes": 2644434,
+      "S": 34,
+      "A": 54,
+      "B": 43,
+      "mean_kill": 0.806
+    },
+    {
+      "athlete": "or221",
+      "modules": 131,
+      "approx_tokens": 664056,
+      "bytes": 2656226,
+      "S": 20,
+      "A": 59,
+      "B": 52,
+      "mean_kill": 0.781
+    },
+    {
+      "athlete": "or224",
+      "modules": 131,
+      "approx_tokens": 653249,
+      "bytes": 2612999,
+      "S": 32,
+      "A": 54,
+      "B": 45,
+      "mean_kill": 0.814
+    },
+    {
+      "athlete": "or315",
+      "modules": 131,
+      "approx_tokens": 658941,
+      "bytes": 2635764,
+      "S": 35,
+      "A": 59,
+      "B": 37,
+      "mean_kill": 0.817
+    },
+    {
+      "athlete": "or392",
+      "modules": 131,
+      "approx_tokens": 634371,
+      "bytes": 2537487,
+      "S": 24,
+      "A": 53,
+      "B": 54,
+      "mean_kill": 0.792
+    },
+    {
+      "athlete": "or551",
+      "modules": 131,
+      "approx_tokens": 662658,
+      "bytes": 2650634,
+      "S": 26,
+      "A": 50,
+      "B": 55,
+      "mean_kill": 0.781
+    },
+    {
+      "athlete": "or564",
+      "modules": 131,
+      "approx_tokens": 663325,
+      "bytes": 2653300,
+      "S": 35,
+      "A": 49,
+      "B": 47,
+      "mean_kill": 0.81
+    },
+    {
+      "athlete": "or608",
+      "modules": 131,
+      "approx_tokens": 656553,
+      "bytes": 2626214,
+      "S": 26,
+      "A": 50,
+      "B": 55,
+      "mean_kill": 0.803
     }
   ]
 }
